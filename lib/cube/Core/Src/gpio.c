@@ -54,28 +54,28 @@ void MX_GPIO_Init(void)
   __HAL_RCC_GPIOD_CLK_ENABLE();
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOE, DP18_Pin|DP17_Pin|DP16_Pin|DP15_Pin
-                          |DP14_Pin|DP11_Pin|DP10_Pin|DP9_Pin
-                          |DP7_Pin|DP5_Pin|DP3_Pin|DP1_Pin
-                          |DP21_Pin|DP19_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOE, DISP_DB2_Pin|DISP_DB3_Pin|DSIP_DB4_Pin|DISP_DB5_Pin
+                          |DISP_DB6_Pin|DISP_DB7_Pin|DISP_nRESET_Pin|DISP_BACKLIGHT_Pin
+                          |DISP_nRD_Pin|DISP_nWR_Pin|DISP_DnC_Pin|DISP_nCS_Pin
+                          |DISP_DB0_Pin|DISP_DB1_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(M90E26_CS__GPIO_Port, M90E26_CS__Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(M90E26_nCS_GPIO_Port, M90E26_nCS_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(GPIOD, FAN_Pin|RELAY_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOB, DP25_Pin|DP23_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOB, TOUCH_CTRL_X_Pin|TOUCH_CTRL_Y_Pin, GPIO_PIN_RESET);
 
-  /*Configure GPIO pins : DP18_Pin DP17_Pin DP16_Pin DP15_Pin
-                           DP14_Pin DP11_Pin DP10_Pin DP9_Pin
-                           DP7_Pin DP5_Pin DP3_Pin DP1_Pin
-                           DP21_Pin DP19_Pin */
-  GPIO_InitStruct.Pin = DP18_Pin|DP17_Pin|DP16_Pin|DP15_Pin
-                          |DP14_Pin|DP11_Pin|DP10_Pin|DP9_Pin
-                          |DP7_Pin|DP5_Pin|DP3_Pin|DP1_Pin
-                          |DP21_Pin|DP19_Pin;
+  /*Configure GPIO pins : DISP_DB2_Pin DISP_DB3_Pin DSIP_DB4_Pin DISP_DB5_Pin
+                           DISP_DB6_Pin DISP_DB7_Pin DISP_nRESET_Pin DISP_BACKLIGHT_Pin
+                           DISP_nRD_Pin DISP_nWR_Pin DISP_DnC_Pin DISP_nCS_Pin
+                           DISP_DB0_Pin DISP_DB1_Pin */
+  GPIO_InitStruct.Pin = DISP_DB2_Pin|DISP_DB3_Pin|DSIP_DB4_Pin|DISP_DB5_Pin
+                          |DISP_DB6_Pin|DISP_DB7_Pin|DISP_nRESET_Pin|DISP_BACKLIGHT_Pin
+                          |DISP_nRD_Pin|DISP_nWR_Pin|DISP_DnC_Pin|DISP_nCS_Pin
+                          |DISP_DB0_Pin|DISP_DB1_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
@@ -126,12 +126,12 @@ void MX_GPIO_Init(void)
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   HAL_GPIO_Init(M90E26_WarnOut_GPIO_Port, &GPIO_InitStruct);
 
-  /*Configure GPIO pin : M90E26_CS__Pin */
-  GPIO_InitStruct.Pin = M90E26_CS__Pin;
+  /*Configure GPIO pin : M90E26_nCS_Pin */
+  GPIO_InitStruct.Pin = M90E26_nCS_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
-  HAL_GPIO_Init(M90E26_CS__GPIO_Port, &GPIO_InitStruct);
+  HAL_GPIO_Init(M90E26_nCS_GPIO_Port, &GPIO_InitStruct);
 
   /*Configure GPIO pins : FAN_Pin RELAY_Pin */
   GPIO_InitStruct.Pin = FAN_Pin|RELAY_Pin;
@@ -140,8 +140,8 @@ void MX_GPIO_Init(void)
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
   HAL_GPIO_Init(GPIOD, &GPIO_InitStruct);
 
-  /*Configure GPIO pins : DP25_Pin DP23_Pin */
-  GPIO_InitStruct.Pin = DP25_Pin|DP23_Pin;
+  /*Configure GPIO pins : TOUCH_CTRL_X_Pin TOUCH_CTRL_Y_Pin */
+  GPIO_InitStruct.Pin = TOUCH_CTRL_X_Pin|TOUCH_CTRL_Y_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
