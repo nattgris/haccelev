@@ -1,0 +1,801 @@
+15942725-15943005 I²C: Address/Data: Address write: 50
+15942685-15942685 I²C: Address/Data: Start
+15943005-15943045 I²C: Address/Data: Write
+15943045-15943085 I²C: Address/Data: ACK
+15943085-15943405 I²C: Address/Data: Data write: 00
+15943405-15943445 I²C: Address/Data: ACK
+15943471-15943471 I²C: Address/Data: Start repeat
+15943512-15943792 I²C: Address/Data: Address read: 50
+15943792-15943832 I²C: Address/Data: Read
+15943832-15943872 I²C: Address/Data: ACK
+15943872-15944192 I²C: Address/Data: Data read: 46
+15944192-15944232 I²C: Address/Data: ACK
+15944232-15944552 I²C: Address/Data: Data read: 33
+15944552-15944592 I²C: Address/Data: ACK
+15944592-15944912 I²C: Address/Data: Data read: 36
+15944912-15944952 I²C: Address/Data: ACK
+15944952-15945272 I²C: Address/Data: Data read: 30
+15945272-15945312 I²C: Address/Data: ACK
+15945312-15945632 I²C: Address/Data: Data read: 30
+15945632-15945672 I²C: Address/Data: ACK
+15945672-15945992 I²C: Address/Data: Data read: 30
+15945992-15946032 I²C: Address/Data: ACK
+15946032-15946352 I²C: Address/Data: Data read: 34
+15946352-15946392 I²C: Address/Data: ACK
+15946392-15946712 I²C: Address/Data: Data read: 36
+15946712-15946752 I²C: Address/Data: NACK
+15946778-15946778 I²C: Address/Data: Stop
+15946802-15946802 I²C: Address/Data: Start
+15946842-15947122 I²C: Address/Data: Address write: 51
+15947122-15947162 I²C: Address/Data: Write
+15947162-15947202 I²C: Address/Data: ACK
+15947202-15947522 I²C: Address/Data: Data write: 00
+15947522-15947562 I²C: Address/Data: ACK
+15947562-15947883 I²C: Address/Data: Data write: 46
+15947883-15947923 I²C: Address/Data: ACK
+15947923-15948243 I²C: Address/Data: Data write: 33
+15948243-15948283 I²C: Address/Data: ACK
+15948283-15948603 I²C: Address/Data: Data write: 36
+15948603-15948643 I²C: Address/Data: ACK
+15948643-15948963 I²C: Address/Data: Data write: 30
+15948963-15949003 I²C: Address/Data: ACK
+15949003-15949323 I²C: Address/Data: Data write: 30
+15949323-15949363 I²C: Address/Data: ACK
+15949363-15949683 I²C: Address/Data: Data write: 30
+15949683-15949723 I²C: Address/Data: ACK
+15949723-15950043 I²C: Address/Data: Data write: 34
+15950043-15950083 I²C: Address/Data: ACK
+15950083-15950403 I²C: Address/Data: Data write: 36
+15950403-15950443 I²C: Address/Data: ACK
+15950468-15950468 I²C: Address/Data: Stop
+16031512-16031512 I²C: Address/Data: Start
+16031552-16031832 I²C: Address/Data: Address write: 50
+16031832-16031872 I²C: Address/Data: Write
+16031872-16031912 I²C: Address/Data: ACK
+16031912-16032232 I²C: Address/Data: Data write: 0A
+16032232-16032272 I²C: Address/Data: ACK
+16032298-16032298 I²C: Address/Data: Start repeat
+16032338-16032618 I²C: Address/Data: Address read: 50
+16032618-16032658 I²C: Address/Data: Read
+16032658-16032698 I²C: Address/Data: ACK
+16032698-16033018 I²C: Address/Data: Data read: 15
+16033018-16033058 I²C: Address/Data: NACK
+16033083-16033083 I²C: Address/Data: Stop
+16033105-16033105 I²C: Address/Data: Start
+16033145-16033425 I²C: Address/Data: Address write: 50
+16033425-16033465 I²C: Address/Data: Write
+16033465-16033505 I²C: Address/Data: ACK
+16033505-16033825 I²C: Address/Data: Data write: 0B
+16033825-16033865 I²C: Address/Data: ACK
+16033890-16033890 I²C: Address/Data: Start repeat
+16033930-16034210 I²C: Address/Data: Address read: 50
+16034210-16034250 I²C: Address/Data: Read
+16034250-16034290 I²C: Address/Data: ACK
+16034290-16034611 I²C: Address/Data: Data read: 00
+16034611-16034651 I²C: Address/Data: NACK
+16034676-16034676 I²C: Address/Data: Stop
+16034697-16034697 I²C: Address/Data: Start
+16034737-16035017 I²C: Address/Data: Address write: 50
+16035017-16035057 I²C: Address/Data: Write
+16035057-16035097 I²C: Address/Data: ACK
+16035097-16035417 I²C: Address/Data: Data write: 0C
+16035417-16035457 I²C: Address/Data: ACK
+16035483-16035483 I²C: Address/Data: Start repeat
+16035523-16035803 I²C: Address/Data: Address read: 50
+16035803-16035843 I²C: Address/Data: Read
+16035843-16035883 I²C: Address/Data: ACK
+16035883-16036203 I²C: Address/Data: Data read: 08
+16036203-16036243 I²C: Address/Data: NACK
+16036269-16036269 I²C: Address/Data: Stop
+16036290-16036290 I²C: Address/Data: Start
+16036330-16036610 I²C: Address/Data: Address write: 50
+16036610-16036650 I²C: Address/Data: Write
+16036650-16036690 I²C: Address/Data: ACK
+16036690-16037010 I²C: Address/Data: Data write: 0D
+16037010-16037050 I²C: Address/Data: ACK
+16037076-16037076 I²C: Address/Data: Start repeat
+16037116-16037396 I²C: Address/Data: Address read: 50
+16037396-16037436 I²C: Address/Data: Read
+16037436-16037476 I²C: Address/Data: ACK
+16037476-16037796 I²C: Address/Data: Data read: 00
+16037796-16037836 I²C: Address/Data: NACK
+16037861-16037861 I²C: Address/Data: Stop
+16037883-16037883 I²C: Address/Data: Start
+16037923-16038203 I²C: Address/Data: Address write: 50
+16038203-16038243 I²C: Address/Data: Write
+16038243-16038283 I²C: Address/Data: ACK
+16038283-16038603 I²C: Address/Data: Data write: 0E
+16038603-16038643 I²C: Address/Data: ACK
+16038668-16038668 I²C: Address/Data: Start repeat
+16038708-16038988 I²C: Address/Data: Address read: 50
+16038988-16039028 I²C: Address/Data: Read
+16039028-16039068 I²C: Address/Data: ACK
+16039068-16039388 I²C: Address/Data: Data read: 01
+16039388-16039428 I²C: Address/Data: NACK
+16039454-16039454 I²C: Address/Data: Stop
+16039475-16039475 I²C: Address/Data: Start
+16039515-16039795 I²C: Address/Data: Address write: 50
+16039795-16039835 I²C: Address/Data: Write
+16039835-16039875 I²C: Address/Data: ACK
+16039875-16040195 I²C: Address/Data: Data write: 0F
+16040195-16040235 I²C: Address/Data: ACK
+16040261-16040261 I²C: Address/Data: Start repeat
+16040301-16040581 I²C: Address/Data: Address read: 50
+16040581-16040621 I²C: Address/Data: Read
+16040621-16040661 I²C: Address/Data: ACK
+16040661-16040981 I²C: Address/Data: Data read: 01
+16040981-16041021 I²C: Address/Data: NACK
+16041046-16041046 I²C: Address/Data: Stop
+16041068-16041068 I²C: Address/Data: Start
+16041108-16041388 I²C: Address/Data: Address write: 50
+16041388-16041428 I²C: Address/Data: Write
+16041428-16041468 I²C: Address/Data: ACK
+16041468-16041788 I²C: Address/Data: Data write: 11
+16041788-16041828 I²C: Address/Data: ACK
+16041853-16041853 I²C: Address/Data: Start repeat
+16041893-16042173 I²C: Address/Data: Address read: 50
+16042173-16042213 I²C: Address/Data: Read
+16042213-16042253 I²C: Address/Data: ACK
+16042253-16042573 I²C: Address/Data: Data read: 00
+16042573-16042613 I²C: Address/Data: NACK
+16042639-16042639 I²C: Address/Data: Stop
+16042660-16042660 I²C: Address/Data: Start
+16042700-16042980 I²C: Address/Data: Address write: 50
+16042980-16043020 I²C: Address/Data: Write
+16043020-16043060 I²C: Address/Data: ACK
+16043060-16043380 I²C: Address/Data: Data write: 14
+16043380-16043420 I²C: Address/Data: ACK
+16043446-16043446 I²C: Address/Data: Start repeat
+16043486-16043766 I²C: Address/Data: Address read: 50
+16043766-16043806 I²C: Address/Data: Read
+16043806-16043846 I²C: Address/Data: ACK
+16043846-16044166 I²C: Address/Data: Data read: 01
+16044166-16044206 I²C: Address/Data: NACK
+16044232-16044232 I²C: Address/Data: Stop
+16044253-16044253 I²C: Address/Data: Start
+16044293-16044573 I²C: Address/Data: Address write: 50
+16044573-16044613 I²C: Address/Data: Write
+16044613-16044653 I²C: Address/Data: ACK
+16044653-16044973 I²C: Address/Data: Data write: 15
+16044973-16045013 I²C: Address/Data: ACK
+16045038-16045038 I²C: Address/Data: Start repeat
+16045079-16045359 I²C: Address/Data: Address read: 50
+16045359-16045399 I²C: Address/Data: Read
+16045399-16045439 I²C: Address/Data: ACK
+16045439-16045759 I²C: Address/Data: Data read: 00
+16045759-16045799 I²C: Address/Data: NACK
+16045824-16045824 I²C: Address/Data: Stop
+16045845-16045845 I²C: Address/Data: Start
+16045885-16046166 I²C: Address/Data: Address write: 50
+16046166-16046206 I²C: Address/Data: Write
+16046206-16046246 I²C: Address/Data: ACK
+16046246-16046566 I²C: Address/Data: Data write: 17
+16046566-16046606 I²C: Address/Data: ACK
+16046631-16046631 I²C: Address/Data: Start repeat
+16046671-16046951 I²C: Address/Data: Address read: 50
+16046951-16046991 I²C: Address/Data: Read
+16046991-16047031 I²C: Address/Data: ACK
+16047031-16047351 I²C: Address/Data: Data read: FF
+16047351-16047391 I²C: Address/Data: NACK
+16047417-16047417 I²C: Address/Data: Stop
+16047438-16047438 I²C: Address/Data: Start
+16047478-16047758 I²C: Address/Data: Address write: 50
+16047758-16047798 I²C: Address/Data: Write
+16047798-16047838 I²C: Address/Data: ACK
+16047838-16048158 I²C: Address/Data: Data write: 18
+16048158-16048198 I²C: Address/Data: ACK
+16048224-16048224 I²C: Address/Data: Start repeat
+16048264-16048544 I²C: Address/Data: Address read: 50
+16048544-16048584 I²C: Address/Data: Read
+16048584-16048624 I²C: Address/Data: ACK
+16048624-16048944 I²C: Address/Data: Data read: FF
+16048944-16048984 I²C: Address/Data: NACK
+16049009-16049009 I²C: Address/Data: Stop
+16049031-16049031 I²C: Address/Data: Start
+16049071-16049351 I²C: Address/Data: Address write: 50
+16049351-16049391 I²C: Address/Data: Write
+16049391-16049431 I²C: Address/Data: ACK
+16049431-16049751 I²C: Address/Data: Data write: 19
+16049751-16049791 I²C: Address/Data: ACK
+16049816-16049816 I²C: Address/Data: Start repeat
+16049856-16050136 I²C: Address/Data: Address read: 50
+16050136-16050176 I²C: Address/Data: Read
+16050176-16050216 I²C: Address/Data: ACK
+16050216-16050536 I²C: Address/Data: Data read: FF
+16050536-16050576 I²C: Address/Data: NACK
+16050602-16050602 I²C: Address/Data: Stop
+16050623-16050623 I²C: Address/Data: Start
+16050663-16050943 I²C: Address/Data: Address write: 50
+16050943-16050983 I²C: Address/Data: Write
+16050983-16051023 I²C: Address/Data: ACK
+16051023-16051343 I²C: Address/Data: Data write: 1A
+16051343-16051383 I²C: Address/Data: ACK
+16051409-16051409 I²C: Address/Data: Start repeat
+16051449-16051729 I²C: Address/Data: Address read: 50
+16051729-16051769 I²C: Address/Data: Read
+16051769-16051809 I²C: Address/Data: ACK
+16051809-16052129 I²C: Address/Data: Data read: FF
+16052129-16052169 I²C: Address/Data: NACK
+16052195-16052195 I²C: Address/Data: Stop
+16052216-16052216 I²C: Address/Data: Start
+16052256-16052536 I²C: Address/Data: Address write: 50
+16052536-16052576 I²C: Address/Data: Write
+16052576-16052616 I²C: Address/Data: ACK
+16052616-16052936 I²C: Address/Data: Data write: 1B
+16052936-16052976 I²C: Address/Data: ACK
+16053001-16053001 I²C: Address/Data: Start repeat
+16053043-16053323 I²C: Address/Data: Address read: 50
+16053323-16053363 I²C: Address/Data: Read
+16053363-16053403 I²C: Address/Data: ACK
+16053403-16053723 I²C: Address/Data: Data read: FF
+16053723-16053763 I²C: Address/Data: NACK
+16053788-16053788 I²C: Address/Data: Stop
+16053809-16053809 I²C: Address/Data: Start
+16053849-16054130 I²C: Address/Data: Address write: 50
+16054130-16054171 I²C: Address/Data: Write
+16054170-16054211 I²C: Address/Data: ACK
+16054210-16054530 I²C: Address/Data: Data write: 1C
+16054530-16054570 I²C: Address/Data: ACK
+16054595-16054595 I²C: Address/Data: Start repeat
+16054635-16054915 I²C: Address/Data: Address read: 50
+16054915-16054955 I²C: Address/Data: Read
+16054955-16054995 I²C: Address/Data: ACK
+16054995-16055315 I²C: Address/Data: Data read: FF
+16055315-16055355 I²C: Address/Data: NACK
+16055381-16055381 I²C: Address/Data: Stop
+16055402-16055402 I²C: Address/Data: Start
+16055442-16055722 I²C: Address/Data: Address write: 50
+16055722-16055762 I²C: Address/Data: Write
+16055762-16055802 I²C: Address/Data: ACK
+16055802-16056122 I²C: Address/Data: Data write: 2D
+16056122-16056162 I²C: Address/Data: ACK
+16056188-16056188 I²C: Address/Data: Start repeat
+16056228-16056508 I²C: Address/Data: Address read: 50
+16056508-16056548 I²C: Address/Data: Read
+16056548-16056588 I²C: Address/Data: ACK
+16056588-16056908 I²C: Address/Data: Data read: FF
+16056908-16056948 I²C: Address/Data: NACK
+16056973-16056973 I²C: Address/Data: Stop
+16056995-16056995 I²C: Address/Data: Start
+16057035-16057315 I²C: Address/Data: Address write: 50
+16057315-16057355 I²C: Address/Data: Write
+16057355-16057395 I²C: Address/Data: ACK
+16057395-16057715 I²C: Address/Data: Data write: 2E
+16057715-16057755 I²C: Address/Data: ACK
+16057780-16057780 I²C: Address/Data: Start repeat
+16057820-16058100 I²C: Address/Data: Address read: 50
+16058100-16058140 I²C: Address/Data: Read
+16058140-16058180 I²C: Address/Data: ACK
+16058180-16058500 I²C: Address/Data: Data read: FF
+16058500-16058540 I²C: Address/Data: NACK
+16058566-16058566 I²C: Address/Data: Stop
+16058587-16058587 I²C: Address/Data: Start
+16058627-16058907 I²C: Address/Data: Address write: 50
+16058907-16058947 I²C: Address/Data: Write
+16058947-16058987 I²C: Address/Data: ACK
+16058987-16059307 I²C: Address/Data: Data write: 2F
+16059307-16059347 I²C: Address/Data: ACK
+16059373-16059373 I²C: Address/Data: Start repeat
+16059413-16059693 I²C: Address/Data: Address read: 50
+16059693-16059733 I²C: Address/Data: Read
+16059733-16059773 I²C: Address/Data: ACK
+16059773-16060093 I²C: Address/Data: Data read: FF
+16060093-16060133 I²C: Address/Data: NACK
+16060159-16060159 I²C: Address/Data: Stop
+16060180-16060180 I²C: Address/Data: Start
+16060220-16060500 I²C: Address/Data: Address write: 50
+16060500-16060540 I²C: Address/Data: Write
+16060540-16060580 I²C: Address/Data: ACK
+16060580-16060900 I²C: Address/Data: Data write: 30
+16060900-16060940 I²C: Address/Data: ACK
+16060965-16060965 I²C: Address/Data: Start repeat
+16061005-16061286 I²C: Address/Data: Address read: 50
+16061286-16061326 I²C: Address/Data: Read
+16061326-16061366 I²C: Address/Data: ACK
+16061366-16061686 I²C: Address/Data: Data read: 00
+16061686-16061726 I²C: Address/Data: NACK
+16061751-16061751 I²C: Address/Data: Stop
+16061772-16061772 I²C: Address/Data: Start
+16061812-16062092 I²C: Address/Data: Address write: 50
+16062092-16062132 I²C: Address/Data: Write
+16062132-16062172 I²C: Address/Data: ACK
+16062172-16062493 I²C: Address/Data: Data write: 31
+16062493-16062533 I²C: Address/Data: ACK
+16062558-16062558 I²C: Address/Data: Start repeat
+16062598-16062878 I²C: Address/Data: Address read: 50
+16062878-16062918 I²C: Address/Data: Read
+16062918-16062958 I²C: Address/Data: ACK
+16062958-16063278 I²C: Address/Data: Data read: 84
+16063278-16063318 I²C: Address/Data: ACK
+16063318-16063638 I²C: Address/Data: Data read: 00
+16063638-16063678 I²C: Address/Data: NACK
+16063704-16063704 I²C: Address/Data: Stop
+16063725-16063725 I²C: Address/Data: Start
+16063765-16064045 I²C: Address/Data: Address write: 50
+16064045-16064085 I²C: Address/Data: Write
+16064085-16064125 I²C: Address/Data: ACK
+16064125-16064445 I²C: Address/Data: Data write: 33
+16064445-16064485 I²C: Address/Data: ACK
+16064511-16064511 I²C: Address/Data: Start repeat
+16064551-16064831 I²C: Address/Data: Address read: 50
+16064831-16064871 I²C: Address/Data: Read
+16064871-16064911 I²C: Address/Data: ACK
+16064911-16065231 I²C: Address/Data: Data read: 00
+16065231-16065271 I²C: Address/Data: NACK
+16065296-16065296 I²C: Address/Data: Stop
+16065975-16065975 I²C: Address/Data: Start
+16066015-16066295 I²C: Address/Data: Address write: 50
+16066295-16066335 I²C: Address/Data: Write
+16066335-16066375 I²C: Address/Data: ACK
+16066375-16066695 I²C: Address/Data: Data write: 34
+16066695-16066735 I²C: Address/Data: ACK
+16066761-16066761 I²C: Address/Data: Start repeat
+16066801-16067081 I²C: Address/Data: Address read: 50
+16067081-16067121 I²C: Address/Data: Read
+16067121-16067161 I²C: Address/Data: ACK
+16067161-16067481 I²C: Address/Data: Data read: 01
+16067481-16067521 I²C: Address/Data: NACK
+16067547-16067547 I²C: Address/Data: Stop
+16067568-16067568 I²C: Address/Data: Start
+16067608-16067888 I²C: Address/Data: Address write: 50
+16067888-16067928 I²C: Address/Data: Write
+16067928-16067968 I²C: Address/Data: ACK
+16067968-16068288 I²C: Address/Data: Data write: 35
+16068288-16068328 I²C: Address/Data: ACK
+16068354-16068354 I²C: Address/Data: Start repeat
+16068394-16068674 I²C: Address/Data: Address read: 50
+16068674-16068714 I²C: Address/Data: Read
+16068714-16068754 I²C: Address/Data: ACK
+16068754-16069074 I²C: Address/Data: Data read: FF
+16069074-16069114 I²C: Address/Data: NACK
+16069139-16069139 I²C: Address/Data: Stop
+16069160-16069160 I²C: Address/Data: Start
+16069201-16069481 I²C: Address/Data: Address write: 50
+16069481-16069521 I²C: Address/Data: Write
+16069521-16069561 I²C: Address/Data: ACK
+16069561-16069881 I²C: Address/Data: Data write: 36
+16069881-16069921 I²C: Address/Data: ACK
+16069946-16069946 I²C: Address/Data: Start repeat
+16069986-16070266 I²C: Address/Data: Address read: 50
+16070266-16070306 I²C: Address/Data: Read
+16070306-16070346 I²C: Address/Data: ACK
+16070346-16070666 I²C: Address/Data: Data read: FF
+16070666-16070706 I²C: Address/Data: NACK
+16070732-16070732 I²C: Address/Data: Stop
+16070753-16070753 I²C: Address/Data: Start
+16070793-16071073 I²C: Address/Data: Address write: 50
+16071073-16071113 I²C: Address/Data: Write
+16071113-16071153 I²C: Address/Data: ACK
+16071153-16071473 I²C: Address/Data: Data write: 37
+16071473-16071513 I²C: Address/Data: ACK
+16071539-16071539 I²C: Address/Data: Start repeat
+16071579-16071859 I²C: Address/Data: Address read: 50
+16071859-16071899 I²C: Address/Data: Read
+16071899-16071939 I²C: Address/Data: ACK
+16071939-16072259 I²C: Address/Data: Data read: FF
+16072259-16072299 I²C: Address/Data: NACK
+16072324-16072324 I²C: Address/Data: Stop
+16072346-16072346 I²C: Address/Data: Start
+16072386-16072666 I²C: Address/Data: Address write: 50
+16072666-16072706 I²C: Address/Data: Write
+16072706-16072746 I²C: Address/Data: ACK
+16072746-16073066 I²C: Address/Data: Data write: 38
+16073066-16073106 I²C: Address/Data: ACK
+16073131-16073131 I²C: Address/Data: Start repeat
+16073171-16073451 I²C: Address/Data: Address read: 50
+16073451-16073491 I²C: Address/Data: Read
+16073491-16073531 I²C: Address/Data: ACK
+16073531-16073851 I²C: Address/Data: Data read: FF
+16073851-16073891 I²C: Address/Data: NACK
+16073917-16073917 I²C: Address/Data: Stop
+16073938-16073938 I²C: Address/Data: Start
+16073978-16074258 I²C: Address/Data: Address write: 50
+16074258-16074298 I²C: Address/Data: Write
+16074298-16074338 I²C: Address/Data: ACK
+16074338-16074658 I²C: Address/Data: Data write: 39
+16074658-16074698 I²C: Address/Data: ACK
+16074724-16074724 I²C: Address/Data: Start repeat
+16074764-16075044 I²C: Address/Data: Address read: 50
+16075044-16075084 I²C: Address/Data: Read
+16075084-16075124 I²C: Address/Data: ACK
+16075124-16075444 I²C: Address/Data: Data read: FF
+16075444-16075484 I²C: Address/Data: NACK
+16075510-16075510 I²C: Address/Data: Stop
+16075531-16075531 I²C: Address/Data: Start
+16075571-16075851 I²C: Address/Data: Address write: 50
+16075851-16075891 I²C: Address/Data: Write
+16075891-16075931 I²C: Address/Data: ACK
+16075931-16076251 I²C: Address/Data: Data write: 3A
+16076251-16076291 I²C: Address/Data: ACK
+16076316-16076316 I²C: Address/Data: Start repeat
+16076357-16076637 I²C: Address/Data: Address read: 50
+16076637-16076677 I²C: Address/Data: Read
+16076677-16076717 I²C: Address/Data: ACK
+16076717-16077037 I²C: Address/Data: Data read: FF
+16077037-16077077 I²C: Address/Data: NACK
+16077102-16077102 I²C: Address/Data: Stop
+16077123-16077123 I²C: Address/Data: Start
+16077163-16077444 I²C: Address/Data: Address write: 50
+16077444-16077484 I²C: Address/Data: Write
+16077484-16077524 I²C: Address/Data: ACK
+16077524-16077844 I²C: Address/Data: Data write: 3B
+16077844-16077884 I²C: Address/Data: ACK
+16077909-16077909 I²C: Address/Data: Start repeat
+16077949-16078229 I²C: Address/Data: Address read: 50
+16078229-16078269 I²C: Address/Data: Read
+16078269-16078309 I²C: Address/Data: ACK
+16078309-16078629 I²C: Address/Data: Data read: FF
+16078629-16078669 I²C: Address/Data: NACK
+16078695-16078695 I²C: Address/Data: Stop
+16078716-16078716 I²C: Address/Data: Start
+16078756-16079036 I²C: Address/Data: Address write: 50
+16079036-16079076 I²C: Address/Data: Write
+16079076-16079116 I²C: Address/Data: ACK
+16079116-16079436 I²C: Address/Data: Data write: 3C
+16079436-16079476 I²C: Address/Data: ACK
+16079502-16079502 I²C: Address/Data: Start repeat
+16079543-16079823 I²C: Address/Data: Address read: 50
+16079823-16079863 I²C: Address/Data: Read
+16079863-16079903 I²C: Address/Data: ACK
+16079903-16080223 I²C: Address/Data: Data read: FF
+16080223-16080263 I²C: Address/Data: NACK
+16080288-16080288 I²C: Address/Data: Stop
+16080310-16080310 I²C: Address/Data: Start
+16080350-16080630 I²C: Address/Data: Address write: 50
+16080630-16080670 I²C: Address/Data: Write
+16080670-16080710 I²C: Address/Data: ACK
+16080710-16081030 I²C: Address/Data: Data write: 40
+16081030-16081070 I²C: Address/Data: ACK
+16081095-16081095 I²C: Address/Data: Start repeat
+16081135-16081415 I²C: Address/Data: Address read: 50
+16081415-16081455 I²C: Address/Data: Read
+16081455-16081495 I²C: Address/Data: ACK
+16081495-16081815 I²C: Address/Data: Data read: FF
+16081815-16081855 I²C: Address/Data: NACK
+16081881-16081881 I²C: Address/Data: Stop
+16081902-16081902 I²C: Address/Data: Start
+16081942-16082222 I²C: Address/Data: Address write: 50
+16082222-16082262 I²C: Address/Data: Write
+16082262-16082302 I²C: Address/Data: ACK
+16082302-16082622 I²C: Address/Data: Data write: 40
+16082622-16082662 I²C: Address/Data: ACK
+16082688-16082688 I²C: Address/Data: Start repeat
+16082728-16083008 I²C: Address/Data: Address read: 50
+16083008-16083048 I²C: Address/Data: Read
+16083048-16083088 I²C: Address/Data: ACK
+16083088-16083408 I²C: Address/Data: Data read: FF
+16083408-16083448 I²C: Address/Data: NACK
+16083474-16083474 I²C: Address/Data: Stop
+16083495-16083495 I²C: Address/Data: Start
+16083535-16083815 I²C: Address/Data: Address write: 50
+16083815-16083855 I²C: Address/Data: Write
+16083855-16083895 I²C: Address/Data: ACK
+16083895-16084215 I²C: Address/Data: Data write: 41
+16084215-16084255 I²C: Address/Data: ACK
+16084280-16084280 I²C: Address/Data: Start repeat
+16084321-16084601 I²C: Address/Data: Address read: 50
+16084601-16084641 I²C: Address/Data: Read
+16084641-16084681 I²C: Address/Data: ACK
+16084681-16085001 I²C: Address/Data: Data read: FF
+16085001-16085041 I²C: Address/Data: NACK
+16085066-16085066 I²C: Address/Data: Stop
+16085087-16085087 I²C: Address/Data: Start
+16085127-16085408 I²C: Address/Data: Address write: 50
+16085408-16085448 I²C: Address/Data: Write
+16085448-16085488 I²C: Address/Data: ACK
+16085488-16085808 I²C: Address/Data: Data write: 41
+16085808-16085848 I²C: Address/Data: ACK
+16085873-16085873 I²C: Address/Data: Start repeat
+16085913-16086193 I²C: Address/Data: Address read: 50
+16086193-16086233 I²C: Address/Data: Read
+16086233-16086273 I²C: Address/Data: ACK
+16086273-16086593 I²C: Address/Data: Data read: FF
+16086593-16086633 I²C: Address/Data: NACK
+16086659-16086659 I²C: Address/Data: Stop
+16086680-16086680 I²C: Address/Data: Start
+16086720-16087000 I²C: Address/Data: Address write: 50
+16087000-16087040 I²C: Address/Data: Write
+16087040-16087080 I²C: Address/Data: ACK
+16087080-16087400 I²C: Address/Data: Data write: 42
+16087400-16087440 I²C: Address/Data: ACK
+16087466-16087466 I²C: Address/Data: Start repeat
+16087506-16087786 I²C: Address/Data: Address read: 50
+16087786-16087826 I²C: Address/Data: Read
+16087826-16087866 I²C: Address/Data: ACK
+16087866-16088186 I²C: Address/Data: Data read: FF
+16088186-16088226 I²C: Address/Data: NACK
+16088251-16088251 I²C: Address/Data: Stop
+16088273-16088273 I²C: Address/Data: Start
+16088313-16088593 I²C: Address/Data: Address write: 50
+16088593-16088633 I²C: Address/Data: Write
+16088633-16088673 I²C: Address/Data: ACK
+16088673-16088993 I²C: Address/Data: Data write: 42
+16088993-16089033 I²C: Address/Data: ACK
+16089058-16089058 I²C: Address/Data: Start repeat
+16089098-16089378 I²C: Address/Data: Address read: 50
+16089378-16089418 I²C: Address/Data: Read
+16089418-16089458 I²C: Address/Data: ACK
+16089458-16089778 I²C: Address/Data: Data read: FF
+16089778-16089818 I²C: Address/Data: NACK
+16089844-16089844 I²C: Address/Data: Stop
+16089865-16089865 I²C: Address/Data: Start
+16089905-16090185 I²C: Address/Data: Address write: 50
+16090185-16090225 I²C: Address/Data: Write
+16090225-16090265 I²C: Address/Data: ACK
+16090265-16090585 I²C: Address/Data: Data write: 43
+16090585-16090625 I²C: Address/Data: ACK
+16090651-16090651 I²C: Address/Data: Start repeat
+16090691-16090971 I²C: Address/Data: Address read: 50
+16090971-16091011 I²C: Address/Data: Read
+16091011-16091051 I²C: Address/Data: ACK
+16091051-16091371 I²C: Address/Data: Data read: FF
+16091371-16091411 I²C: Address/Data: NACK
+16091437-16091437 I²C: Address/Data: Stop
+16091458-16091458 I²C: Address/Data: Start
+16091498-16091778 I²C: Address/Data: Address write: 50
+16091778-16091818 I²C: Address/Data: Write
+16091818-16091858 I²C: Address/Data: ACK
+16091858-16092178 I²C: Address/Data: Data write: 43
+16092178-16092218 I²C: Address/Data: ACK
+16092243-16092243 I²C: Address/Data: Start repeat
+16092284-16092564 I²C: Address/Data: Address read: 50
+16092564-16092604 I²C: Address/Data: Read
+16092604-16092644 I²C: Address/Data: ACK
+16092644-16092964 I²C: Address/Data: Data read: FF
+16092964-16093004 I²C: Address/Data: NACK
+16093029-16093029 I²C: Address/Data: Stop
+16093050-16093050 I²C: Address/Data: Start
+16093090-16093370 I²C: Address/Data: Address write: 50
+16093370-16093410 I²C: Address/Data: Write
+16093411-16093451 I²C: Address/Data: ACK
+16093451-16093771 I²C: Address/Data: Data write: 44
+16093771-16093811 I²C: Address/Data: ACK
+16093836-16093836 I²C: Address/Data: Start repeat
+16093876-16094156 I²C: Address/Data: Address read: 50
+16094156-16094196 I²C: Address/Data: Read
+16094196-16094236 I²C: Address/Data: ACK
+16094236-16094556 I²C: Address/Data: Data read: FF
+16094556-16094596 I²C: Address/Data: NACK
+16094622-16094622 I²C: Address/Data: Stop
+16094643-16094643 I²C: Address/Data: Start
+16094683-16094963 I²C: Address/Data: Address write: 50
+16094963-16095003 I²C: Address/Data: Write
+16095003-16095043 I²C: Address/Data: ACK
+16095043-16095363 I²C: Address/Data: Data write: 44
+16095363-16095403 I²C: Address/Data: ACK
+16095429-16095429 I²C: Address/Data: Start repeat
+16095469-16095749 I²C: Address/Data: Address read: 50
+16095749-16095789 I²C: Address/Data: Read
+16095789-16095829 I²C: Address/Data: ACK
+16095829-16096149 I²C: Address/Data: Data read: FF
+16096149-16096189 I²C: Address/Data: NACK
+16096214-16096214 I²C: Address/Data: Stop
+16096236-16096236 I²C: Address/Data: Start
+16096276-16096556 I²C: Address/Data: Address write: 50
+16096556-16096596 I²C: Address/Data: Write
+16096596-16096636 I²C: Address/Data: ACK
+16096636-16096956 I²C: Address/Data: Data write: 45
+16096956-16096996 I²C: Address/Data: ACK
+16097021-16097021 I²C: Address/Data: Start repeat
+16097061-16097341 I²C: Address/Data: Address read: 50
+16097341-16097381 I²C: Address/Data: Read
+16097381-16097421 I²C: Address/Data: ACK
+16097421-16097741 I²C: Address/Data: Data read: FF
+16097741-16097781 I²C: Address/Data: NACK
+16097807-16097807 I²C: Address/Data: Stop
+16097828-16097828 I²C: Address/Data: Start
+16097868-16098148 I²C: Address/Data: Address write: 50
+16098148-16098188 I²C: Address/Data: Write
+16098188-16098228 I²C: Address/Data: ACK
+16098228-16098548 I²C: Address/Data: Data write: 45
+16098548-16098588 I²C: Address/Data: ACK
+16098614-16098614 I²C: Address/Data: Start repeat
+16098654-16098934 I²C: Address/Data: Address read: 50
+16098934-16098974 I²C: Address/Data: Read
+16098974-16099014 I²C: Address/Data: ACK
+16099014-16099334 I²C: Address/Data: Data read: FF
+16099334-16099374 I²C: Address/Data: NACK
+16099400-16099400 I²C: Address/Data: Stop
+16099421-16099421 I²C: Address/Data: Start
+16099461-16099741 I²C: Address/Data: Address write: 50
+16099741-16099781 I²C: Address/Data: Write
+16099781-16099821 I²C: Address/Data: ACK
+16099821-16100141 I²C: Address/Data: Data write: 46
+16100141-16100181 I²C: Address/Data: ACK
+16100206-16100206 I²C: Address/Data: Start repeat
+16100246-16100527 I²C: Address/Data: Address read: 50
+16100527-16100567 I²C: Address/Data: Read
+16100567-16100607 I²C: Address/Data: ACK
+16100607-16100927 I²C: Address/Data: Data read: FF
+16100927-16100967 I²C: Address/Data: NACK
+16100992-16100992 I²C: Address/Data: Stop
+16101013-16101013 I²C: Address/Data: Start
+16101053-16101333 I²C: Address/Data: Address write: 50
+16101333-16101373 I²C: Address/Data: Write
+16101373-16101413 I²C: Address/Data: ACK
+16101413-16101734 I²C: Address/Data: Data write: 46
+16101734-16101774 I²C: Address/Data: ACK
+16101799-16101799 I²C: Address/Data: Start repeat
+16101839-16102119 I²C: Address/Data: Address read: 50
+16102119-16102159 I²C: Address/Data: Read
+16102159-16102199 I²C: Address/Data: ACK
+16102199-16102519 I²C: Address/Data: Data read: FF
+16102519-16102559 I²C: Address/Data: NACK
+16102585-16102585 I²C: Address/Data: Stop
+16102606-16102606 I²C: Address/Data: Start
+16102646-16102926 I²C: Address/Data: Address write: 50
+16102926-16102966 I²C: Address/Data: Write
+16102966-16103006 I²C: Address/Data: ACK
+16103006-16103326 I²C: Address/Data: Data write: 47
+16103326-16103366 I²C: Address/Data: ACK
+16103392-16103392 I²C: Address/Data: Start repeat
+16103432-16103712 I²C: Address/Data: Address read: 50
+16103712-16103752 I²C: Address/Data: Read
+16103752-16103792 I²C: Address/Data: ACK
+16103792-16104112 I²C: Address/Data: Data read: FF
+16104112-16104152 I²C: Address/Data: NACK
+16104177-16104177 I²C: Address/Data: Stop
+16104199-16104199 I²C: Address/Data: Start
+16104239-16104519 I²C: Address/Data: Address write: 50
+16104519-16104559 I²C: Address/Data: Write
+16104559-16104599 I²C: Address/Data: ACK
+16104599-16104919 I²C: Address/Data: Data write: 47
+16104919-16104959 I²C: Address/Data: ACK
+16104984-16104984 I²C: Address/Data: Start repeat
+16105024-16105304 I²C: Address/Data: Address read: 50
+16105304-16105344 I²C: Address/Data: Read
+16105344-16105384 I²C: Address/Data: ACK
+16105384-16105704 I²C: Address/Data: Data read: FF
+16105704-16105744 I²C: Address/Data: NACK
+16105770-16105770 I²C: Address/Data: Stop
+16105791-16105791 I²C: Address/Data: Start
+16105831-16106111 I²C: Address/Data: Address write: 50
+16106111-16106151 I²C: Address/Data: Write
+16106151-16106191 I²C: Address/Data: ACK
+16106191-16106511 I²C: Address/Data: Data write: 48
+16106511-16106551 I²C: Address/Data: ACK
+16106577-16106577 I²C: Address/Data: Start repeat
+16106617-16106897 I²C: Address/Data: Address read: 50
+16106897-16106937 I²C: Address/Data: Read
+16106937-16106977 I²C: Address/Data: ACK
+16106977-16107297 I²C: Address/Data: Data read: FF
+16107297-16107337 I²C: Address/Data: NACK
+16107363-16107363 I²C: Address/Data: Stop
+16107384-16107384 I²C: Address/Data: Start
+16107424-16107704 I²C: Address/Data: Address write: 50
+16107704-16107744 I²C: Address/Data: Write
+16107744-16107784 I²C: Address/Data: ACK
+16107784-16108104 I²C: Address/Data: Data write: 48
+16108104-16108144 I²C: Address/Data: ACK
+16108169-16108169 I²C: Address/Data: Start repeat
+16108209-16108490 I²C: Address/Data: Address read: 50
+16108490-16108530 I²C: Address/Data: Read
+16108530-16108570 I²C: Address/Data: ACK
+16108570-16108890 I²C: Address/Data: Data read: FF
+16108890-16108930 I²C: Address/Data: NACK
+16108955-16108955 I²C: Address/Data: Stop
+16108976-16108976 I²C: Address/Data: Start
+16109016-16109296 I²C: Address/Data: Address write: 50
+16109296-16109336 I²C: Address/Data: Write
+16109336-16109376 I²C: Address/Data: ACK
+16109376-16109697 I²C: Address/Data: Data write: 49
+16109697-16109737 I²C: Address/Data: ACK
+16109762-16109762 I²C: Address/Data: Start repeat
+16109802-16110082 I²C: Address/Data: Address read: 50
+16110082-16110122 I²C: Address/Data: Read
+16110122-16110162 I²C: Address/Data: ACK
+16110162-16110482 I²C: Address/Data: Data read: FF
+16110482-16110522 I²C: Address/Data: NACK
+16110548-16110548 I²C: Address/Data: Stop
+16110569-16110569 I²C: Address/Data: Start
+16110609-16110889 I²C: Address/Data: Address write: 50
+16110889-16110929 I²C: Address/Data: Write
+16110929-16110969 I²C: Address/Data: ACK
+16110969-16111289 I²C: Address/Data: Data write: 49
+16111289-16111329 I²C: Address/Data: ACK
+16111355-16111355 I²C: Address/Data: Start repeat
+16111395-16111675 I²C: Address/Data: Address read: 50
+16111675-16111715 I²C: Address/Data: Read
+16111715-16111755 I²C: Address/Data: ACK
+16111755-16112075 I²C: Address/Data: Data read: FF
+16112075-16112115 I²C: Address/Data: NACK
+16112140-16112140 I²C: Address/Data: Stop
+16112162-16112162 I²C: Address/Data: Start
+16112202-16112482 I²C: Address/Data: Address write: 50
+16112482-16112522 I²C: Address/Data: Write
+16112522-16112562 I²C: Address/Data: ACK
+16112562-16112882 I²C: Address/Data: Data write: 80
+16112882-16112922 I²C: Address/Data: ACK
+16112947-16112947 I²C: Address/Data: Start repeat
+16112987-16113267 I²C: Address/Data: Address read: 50
+16113267-16113307 I²C: Address/Data: Read
+16113307-16113347 I²C: Address/Data: ACK
+16113347-16113667 I²C: Address/Data: Data read: 18
+16113667-16113707 I²C: Address/Data: ACK
+16113707-16114027 I²C: Address/Data: Data read: 18
+16114027-16114067 I²C: Address/Data: ACK
+16114067-16114387 I²C: Address/Data: Data read: 39
+16114387-16114427 I²C: Address/Data: ACK
+16114427-16114747 I²C: Address/Data: Data read: 00
+16114747-16114787 I²C: Address/Data: NACK
+16114813-16114813 I²C: Address/Data: Stop
+16114834-16114834 I²C: Address/Data: Start
+16114874-16115154 I²C: Address/Data: Address write: 50
+16115154-16115194 I²C: Address/Data: Write
+16115194-16115234 I²C: Address/Data: ACK
+16115234-16115554 I²C: Address/Data: Data write: 84
+16115554-16115594 I²C: Address/Data: ACK
+16115620-16115620 I²C: Address/Data: Start repeat
+16115660-16115940 I²C: Address/Data: Address read: 50
+16115940-16115980 I²C: Address/Data: Read
+16115980-16116020 I²C: Address/Data: ACK
+16116020-16116340 I²C: Address/Data: Data read: 00
+16116340-16116380 I²C: Address/Data: ACK
+16116380-16116700 I²C: Address/Data: Data read: 01
+16116700-16116740 I²C: Address/Data: NACK
+16116766-16116766 I²C: Address/Data: Stop
+16116787-16116787 I²C: Address/Data: Start
+16116827-16117107 I²C: Address/Data: Address write: 50
+16117107-16117147 I²C: Address/Data: Write
+16117147-16117187 I²C: Address/Data: ACK
+16117187-16117507 I²C: Address/Data: Data write: 86
+16117507-16117547 I²C: Address/Data: ACK
+16117573-16117573 I²C: Address/Data: Start repeat
+16117613-16117893 I²C: Address/Data: Address read: 50
+16117893-16117933 I²C: Address/Data: Read
+16117933-16117973 I²C: Address/Data: ACK
+16117973-16118293 I²C: Address/Data: Data read: D4
+16118293-16118333 I²C: Address/Data: ACK
+16118333-16118653 I²C: Address/Data: Data read: 00
+16118653-16118693 I²C: Address/Data: NACK
+16118718-16118718 I²C: Address/Data: Stop
+16118740-16118740 I²C: Address/Data: Start
+16118780-16119060 I²C: Address/Data: Address write: 50
+16119060-16119100 I²C: Address/Data: Write
+16119100-16119140 I²C: Address/Data: ACK
+16119140-16119460 I²C: Address/Data: Data write: 88
+16119460-16119500 I²C: Address/Data: ACK
+16119525-16119525 I²C: Address/Data: Start repeat
+16119565-16119845 I²C: Address/Data: Address read: 50
+16119845-16119885 I²C: Address/Data: Read
+16119885-16119925 I²C: Address/Data: ACK
+16119925-16120245 I²C: Address/Data: Data read: C0
+16120245-16120285 I²C: Address/Data: ACK
+16120285-16120605 I²C: Address/Data: Data read: 00
+16120605-16120645 I²C: Address/Data: NACK
+16120671-16120671 I²C: Address/Data: Stop
+16120692-16120692 I²C: Address/Data: Start
+16120732-16121012 I²C: Address/Data: Address write: 50
+16121012-16121052 I²C: Address/Data: Write
+16121052-16121092 I²C: Address/Data: ACK
+16121092-16121412 I²C: Address/Data: Data write: 98
+16121412-16121452 I²C: Address/Data: ACK
+16121478-16121478 I²C: Address/Data: Start repeat
+16121519-16121799 I²C: Address/Data: Address read: 50
+16121799-16121839 I²C: Address/Data: Read
+16121839-16121879 I²C: Address/Data: ACK
+16121879-16122199 I²C: Address/Data: Data read: FF
+16122199-16122239 I²C: Address/Data: NACK
+16122264-16122264 I²C: Address/Data: Stop
+16122286-16122286 I²C: Address/Data: Start
+16122326-16122606 I²C: Address/Data: Address write: 50
+16122606-16122646 I²C: Address/Data: Write
+16122646-16122686 I²C: Address/Data: ACK
+16122686-16123006 I²C: Address/Data: Data write: 99
+16123006-16123046 I²C: Address/Data: ACK
+16123071-16123071 I²C: Address/Data: Start repeat
+16123111-16123391 I²C: Address/Data: Address read: 50
+16123391-16123431 I²C: Address/Data: Read
+16123431-16123471 I²C: Address/Data: ACK
+16123472-16123792 I²C: Address/Data: Data read: FF
+16123792-16123832 I²C: Address/Data: NACK
+16123857-16123857 I²C: Address/Data: Stop
+34654965-34654965 I²C: Address/Data: Start
+34655005-34655285 I²C: Address/Data: Address write: 50
+34655285-34655325 I²C: Address/Data: Write
+34655325-34655365 I²C: Address/Data: ACK
+34655365-34655685 I²C: Address/Data: Data write: 0A
+34655685-34655725 I²C: Address/Data: ACK
+34655725-34656045 I²C: Address/Data: Data write: 15
+34656045-34656085 I²C: Address/Data: ACK
+34656110-34656110 I²C: Address/Data: Stop
