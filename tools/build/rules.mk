@@ -50,7 +50,7 @@ $(sort $(abspath $(dir $(ALL_OBJS)))):
 
 # Add config.h rule if config.mk is included
 ifneq ($(filter config.mk,$(notdir $(MAKEFILE_LIST))),)
-CPPFLAGS+=-DHAVE_CONFIG_H -I.
+CPPFLAGS+=-imacros config.h -I.
 # Add explicit config.h depencency if it doesn't exist yet. Compiler generated
 # dependencies will include config.h when necessary on subsequent runs.
 ifeq ($(wildcard config.h),)

@@ -1,7 +1,3 @@
-#ifdef HAVE_CONFIG_H
-#include "config.h"
-#endif
-
 #include "adc.h"
 #include "gpio.h"
 #include "i2c.h"

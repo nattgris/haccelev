@@ -12,6 +12,7 @@ all: .all-programs
 # that aren't recursively included by those. Paths are relative to the path
 # of the file where they are specified (this file).
 $(call include-mk,lib/cube/cube.mk)
+$(call include-mk,lib/lvgl.mk)
 $(call include-mk,src/main.mk)
 
 .all-programs: $(PROGRAMS)

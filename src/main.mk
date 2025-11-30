@@ -7,7 +7,7 @@ main.c
 
 # List of libraries that should be linked with this program. The name must be
 # defined as a LIBRARY in one of the include-mked modules.
-$(MAIN)_LIBS = cube
+$(MAIN)_LIBS = cube lvgl
 $(MAIN)_LDFLAGS = -Wl,-Map=$(MAIN).map
 
 $(MAIN).lst: $(MAIN)
