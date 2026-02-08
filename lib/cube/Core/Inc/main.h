@@ -7,7 +7,7 @@
   ******************************************************************************
   * @attention
   *
-  * Copyright (c) 2025 STMicroelectronics.
+  * Copyright (c) 2026 STMicroelectronics.
   * All rights reserved.
   *
   * This software is licensed under terms that can be found in the LICENSE file
@@ -91,6 +91,14 @@ void Error_Handler(void);
 #define DISP_DnC_GPIO_Port GPIOE
 #define DISP_nCS_Pin GPIO_PIN_15
 #define DISP_nCS_GPIO_Port GPIOE
+#define Accessed_by_code_Pin GPIO_PIN_10
+#define Accessed_by_code_GPIO_Port GPIOB
+#define Controlled_by_code_Pin GPIO_PIN_8
+#define Controlled_by_code_GPIO_Port GPIOD
+#define Accessed_by_codeD13_Pin GPIO_PIN_13
+#define Accessed_by_codeD13_GPIO_Port GPIOD
+#define Controlled_by_codeD14_Pin GPIO_PIN_14
+#define Controlled_by_codeD14_GPIO_Port GPIOD
 #define M90E26_WarnOut_Pin GPIO_PIN_8
 #define M90E26_WarnOut_GPIO_Port GPIOC
 #define M90E26_nCS_Pin GPIO_PIN_9
@@ -105,6 +113,8 @@ void Error_Handler(void);
 #define FAN_GPIO_Port GPIOD
 #define RELAY_Pin GPIO_PIN_1
 #define RELAY_GPIO_Port GPIOD
+#define Controlled_by_codeB5_Pin GPIO_PIN_5
+#define Controlled_by_codeB5_GPIO_Port GPIOB
 #define TOUCH_CTRL_X_Pin GPIO_PIN_8
 #define TOUCH_CTRL_X_GPIO_Port GPIOB
 #define TOUCH_CTRL_Y_Pin GPIO_PIN_9
