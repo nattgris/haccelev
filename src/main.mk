@@ -3,7 +3,11 @@ PROGRAM = $(MAIN)
 
 # List of all source files that makes up this program/library
 $(MAIN)_SOURCES = \
-main.c
+analog.c \
+display.c \
+main.c \
+meter.c \
+ui.c \
 
 # List of libraries that should be linked with this program. The name must be
 # defined as a LIBRARY in one of the include-mked modules.
