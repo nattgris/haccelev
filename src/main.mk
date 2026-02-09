@@ -5,6 +5,7 @@ PROGRAM = $(MAIN)
 $(MAIN)_SOURCES = \
 analog.c \
 display.c \
+j1772.c \
 main.c \
 meter.c \
 ui.c \

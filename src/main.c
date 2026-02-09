@@ -3,6 +3,7 @@
 #include "meter.h"
 #include "gpio.h"
 #include "i2c.h"
+#include "j1772.h"
 #include "rtc.h"
 #include "spi.h"
 #include "tim.h"
@@ -51,6 +52,21 @@ void my_hardware_init(void)
 	}
 }
 
+void relay_on(void)
+{
+	HAL_GPIO_WritePin(RELAY_GPIO_Port, RELAY_Pin, GPIO_PIN_SET);
+}
+
+void relay_off(void)
+{
+	HAL_GPIO_WritePin(RELAY_GPIO_Port, RELAY_Pin, GPIO_PIN_RESET);
+}
+
+void set_pwm_duty_cycle(uint8_t percentage)
+{
+	htim2.Instance->CCR1 = 36000 * percentage / 100;
+}
+
 int main(void)
 {
 	my_hardware_init();
@@ -61,6 +77,7 @@ int main(void)
 
 	/*Execute the LVGL-related tasks in a loop*/
 	while (1) {
+		j1772_state_update();
 		ui_update();
 		display_handler();
 		HAL_Delay(5); /*Wait a little to let the system breathe*/
