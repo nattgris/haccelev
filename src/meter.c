@@ -1,3 +1,4 @@
+#include "meter.h"
 #include "common.h"
 #include <spi.h>
 #include <gpio.h>
@@ -185,7 +186,7 @@ uint16_t meter_get_irms(void) {
 	return read_reg(Irms);
 }
 
-uint16_t meter_get_power(void) {
+int16_t meter_get_power(void) {
 	return read_reg(Pmean);
 }
 

@@ -1,3 +1,4 @@
+#include "ui.h"
 #include "analog.h"
 #include "j1772.h"
 #include "meter.h"
@@ -102,8 +103,8 @@ void ui_update(void)
 	lv_label_set_text_fmt(temperature, "Temp: %u.%u °C", temp / 10, temp % 10);
 	uint16_t irms = meter_get_irms();
 	lv_label_set_text_fmt(current, "Current: %u.%03u A", irms / 1000, irms % 1000);
-	uint16_t pmean = meter_get_power();
-	lv_label_set_text_fmt(power, "Power: %u W", pmean);
+	int16_t pmean = meter_get_power();
+	lv_label_set_text_fmt(power, "Power: %d W", pmean);
 	uint64_t etot = meter_get_energy_consumed();
-	lv_label_set_text_fmt(energy, "Energy: %llu.%02u Wh", etot / 10, (unsigned)(etot % 10));
+	lv_label_set_text_fmt(energy, "Energy: %llu.%04u kWh", etot / 10000, (unsigned)(etot % 10000));
 }

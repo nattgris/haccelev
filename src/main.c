@@ -1,4 +1,5 @@
 #include "adc.h"
+#include "analog.h"
 #include "display.h"
 #include "meter.h"
 #include "gpio.h"
@@ -62,6 +63,16 @@ void relay_off(void)
 	HAL_GPIO_WritePin(RELAY_GPIO_Port, RELAY_Pin, GPIO_PIN_RESET);
 }
 
+void fan_on(void)
+{
+	HAL_GPIO_WritePin(FAN_GPIO_Port, FAN_Pin, GPIO_PIN_SET);
+}
+
+void fan_off(void)
+{
+	HAL_GPIO_WritePin(FAN_GPIO_Port, FAN_Pin, GPIO_PIN_RESET);
+}
+
 void set_pwm_duty_cycle(uint8_t percentage)
 {
 	htim2.Instance->CCR1 = 36000 * percentage / 100;
@@ -81,5 +92,12 @@ int main(void)
 		ui_update();
 		display_handler();
 		HAL_Delay(5); /*Wait a little to let the system breathe*/
+
+		int16_t temp = analog_get_temp();
+		if (temp > 500) {
+			fan_on();
+		} else if (temp < 400) {
+			fan_off();
+		}
 	}
 }

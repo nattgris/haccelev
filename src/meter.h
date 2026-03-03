@@ -12,7 +12,7 @@ uint16_t meter_get_urms(void);
 uint16_t meter_get_irms(void);
 
 /* Get the measured mean active power in W. */
-uint16_t meter_get_power(void);
+int16_t meter_get_power(void);
 
 /* Get the metered forward energy in ...pulses/10..? */
 uint64_t meter_get_energy_consumed(void);
