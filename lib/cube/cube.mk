@@ -14,7 +14,7 @@ $$(info cube_SOURCES=$$(C_SOURCES) $$(ASM_SOURCES)) \
 $$(info cube_HEADERS=$$(C_INCLUDES:-I%=%)) \
 $$(info cube_CPPFLAGS=$$(C_DEFS)) \
 $$(info cube_LDLIBS=-Wl,--no-whole-archive $$(LIBS)) \
-$$(info cube_LDFLAGS=-Wl,-T$(top_srcdir)$(srcdir)$$(LDSCRIPT) -Wl,--whole-archive) \
+$$(info cube_LDFLAGS=$$(filter -specs=%,$$(LDFLAGS)) -Wl,-T$(top_srcdir)$(srcdir)$$(LDSCRIPT) -Wl,--whole-archive) \
 $$(info TARGET_ARCH=$$(MCU))
 endef
 
