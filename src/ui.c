@@ -105,6 +105,6 @@ void ui_update(void)
 	lv_label_set_text_fmt(current, "Current: %u.%03u A", irms / 1000, irms % 1000);
 	int16_t pmean = meter_get_power();
 	lv_label_set_text_fmt(power, "Power: %d W", pmean);
-	uint64_t etot = meter_get_energy_consumed();
-	lv_label_set_text_fmt(energy, "Energy: %llu.%04u kWh", etot / 10000, (unsigned)(etot % 10000));
+	uint64_t etot = meter_get_energy_consumed(); /* 3200 pulses/kWh, 0.1 pulse resolution */
+	lv_label_set_text_fmt(energy, "Energy: %llu.%03u kWh", etot / 32000, (unsigned)(etot % 32000) / 32);
 }
