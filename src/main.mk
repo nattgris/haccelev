@@ -4,6 +4,7 @@ PROGRAM = $(MAIN)
 # List of all source files that makes up this program/library
 $(MAIN)_SOURCES = \
 analog.c \
+data.c \
 display.c \
 j1772.c \
 main.c \
