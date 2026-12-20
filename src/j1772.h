@@ -7,7 +7,8 @@
 /* Hardware hooks, implemented in main.c. */
 void relay_on(void);
 void relay_off(void);
-void set_pwm_duty_cycle(uint8_t percentage);
+/* Pilot PWM duty cycle in 0.1 %; 1000 holds the pilot high (no PWM). */
+void set_pwm_duty_cycle(uint16_t permille);
 
 enum j1772_state {
 	J1772_STARTUP,  /* Waiting for the pilot measurement to settle */
