@@ -115,8 +115,8 @@ void Error_Handler(void);
 #define FAN_GPIO_Port GPIOD
 #define RELAY_Pin GPIO_PIN_1
 #define RELAY_GPIO_Port GPIOD
-#define Controlled_by_code_Pin GPIO_PIN_5
-#define Controlled_by_code_GPIO_Port GPIOB
+#define BOOT0_CTRL_Pin GPIO_PIN_5
+#define BOOT0_CTRL_GPIO_Port GPIOB
 #define TOUCH_CTRL_X_Pin GPIO_PIN_8
 #define TOUCH_CTRL_X_GPIO_Port GPIOB
 #define TOUCH_CTRL_Y_Pin GPIO_PIN_9
