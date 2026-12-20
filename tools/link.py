@@ -302,21 +302,23 @@ def cmd_monitor(link, args):
             print(f"{e.id:20} {e.format(values.get(e.index))}")
     print("--- monitoring, Ctrl-C to stop")
     last_full = time.monotonic()
-    failures = 0
+    down = False
     while True:
         try:
             changes = link.poll()
             if time.monotonic() - last_full > 30:
                 changes.update(link.get_all())
                 last_full = time.monotonic()
-            if failures >= 3:
+            if down:
                 print("--- link restored")
-            failures = 0
+                changes.update(link.get_all())
+            down = False
         except LinkError as e:
-            failures += 1
-            if failures == 3:
+            # The request has already been resent 3 times.
+            if not down:
                 print(f"--- link down ({e})")
-            time.sleep(0.5)
+            down = True
+            time.sleep(1)
             continue
         stamp = time.strftime("%H:%M:%S")
         for i, v in sorted(changes.items()):

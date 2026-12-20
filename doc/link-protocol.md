@@ -170,6 +170,10 @@ Reply: the index and the value now in use. The device checks and clamps the
 value to the entity's range, so the reply may differ from the request. A
 write that changes nothing is fine. Errors: no such entity, read-only.
 
+A resent SET writes the same value again, which is harmless. For an action
+it triggers the action again, so actions must be safe to repeat (like
+clearing an error).
+
 ## Gateway behaviour
 
 1. Send INFO until the device answers. Read the descriptors with DESCRIBE
@@ -178,8 +182,9 @@ write that changes nothing is fine. Errors: no such entity, read-only.
 3. Poll every 50 ms, applying the reported changes. Read all values again
    every 30 s, in case of a bug.
 4. On a write from the user, send SET and apply the value from the reply.
-5. After 3 failed requests in a row, mark the entities unavailable and go
-   back to step 1.
+5. If a request is still unanswered after 3 resends, the link is down:
+   mark the entities unavailable, and go back to step 1, retrying INFO once
+   a second.
 
 ## Device behaviour
 
