@@ -45,6 +45,9 @@ static volatile enum j1772_state state = J1772_STARTUP;
 static volatile enum j1772_error error = J1772_ERR_NONE;
 static volatile bool charge_enabled;
 static volatile uint16_t charge_current_limit = CURRENT_MIN_MA;
+static volatile uint16_t protection_limit = CURRENT_MAX_MA;
+static volatile bool inhibited;
+static volatile enum j1772_error trip_request = J1772_ERR_NONE;
 static volatile bool clear_error_request;
 static volatile bool relay_closed;
 static volatile uint16_t offered_current;
@@ -134,7 +137,14 @@ static void set_error(enum j1772_error e)
 
 static bool charge_allowed(void)
 {
-	return charge_enabled;
+	return charge_enabled && !inhibited;
+}
+
+static uint16_t current_limit(void)
+{
+	uint16_t user = charge_current_limit;
+	uint16_t prot = protection_limit;
+	return clamp_current(user < prot ? user : prot);
 }
 
 /* PWM has been offered long enough for the diode check to have run, and the
@@ -172,6 +182,15 @@ void j1772_tick(void)
 
 	update_band(pilot.pos);
 	state_ticks++;
+
+	/* Errors raised by the protection module. */
+	enum j1772_error trip = trip_request;
+	if (trip != J1772_ERR_NONE) {
+		trip_request = J1772_ERR_NONE;
+		if (state != J1772_ERROR) {
+			set_error(trip);
+		}
+	}
 
 	/* Fault detection, except while starting up or already in error. */
 	if (state != J1772_STARTUP && state != J1772_ERROR) {
@@ -310,7 +329,7 @@ void j1772_tick(void)
 	relay_closed = want_relay;
 
 	if (want_pwm) {
-		uint16_t current = clamp_current(charge_current_limit);
+		uint16_t current = current_limit();
 		set_pwm_duty_cycle(current_to_duty_cycle(current));
 		offered_current = current;
 		if (pwm_ticks < RELAY_READY_TICKS) {
@@ -351,6 +370,21 @@ bool j1772_relay_closed(void)
 uint16_t j1772_get_offered_current(void)
 {
 	return offered_current;
+}
+
+void j1772_set_protection_limit(uint16_t current_ma)
+{
+	protection_limit = current_ma;
+}
+
+void j1772_set_inhibit(bool inhibit)
+{
+	inhibited = inhibit;
+}
+
+void j1772_trip(enum j1772_error e)
+{
+	trip_request = e;
 }
 
 void j1772_clear_error(void)

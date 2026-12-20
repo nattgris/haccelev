@@ -2,6 +2,7 @@
 #include "common.h"
 #include <spi.h>
 #include <gpio.h>
+#include <stdbool.h>
 
 enum m90e26_reg {
 	SoftReset = 0x00, /**< Software Reset                                 */
@@ -116,14 +117,22 @@ static void cs_high(void)
 	HAL_GPIO_WritePin(M90E26_nCS_GPIO_Port, M90E26_nCS_Pin, GPIO_PIN_SET);
 }
 
+/* SPI timeout in ms. A transfer takes well under 1 ms. */
+#define SPI_TIMEOUT 5
+
+/* Set when any SPI transfer fails. Cleared by meter_clear_error(). */
+static bool spi_error;
+
 static uint16_t read_reg(uint8_t reg)
 {
 	reg |= 0x80;
-	uint8_t data[2];
+	uint8_t data[2] = {0, 0};
 
 	cs_low();
-	HAL_SPI_Transmit(&hspi3, &reg, 1, HAL_MAX_DELAY);
-	HAL_SPI_Receive(&hspi3, data, sizeof(data), HAL_MAX_DELAY);
+	if (HAL_SPI_Transmit(&hspi3, &reg, 1, SPI_TIMEOUT) != HAL_OK ||
+	    HAL_SPI_Receive(&hspi3, data, sizeof(data), SPI_TIMEOUT) != HAL_OK) {
+		spi_error = true;
+	}
 	cs_high();
 
 	return (uint16_t)data[0] << 8 | data[1];
@@ -133,11 +142,13 @@ static void write_reg(uint8_t reg, uint16_t value)
 {
 	const uint8_t data[3] = {reg, value >> 8, value};
 	cs_low();
-	HAL_SPI_Transmit(&hspi3, data, sizeof(data), HAL_MAX_DELAY);
+	if (HAL_SPI_Transmit(&hspi3, data, sizeof(data), SPI_TIMEOUT) != HAL_OK) {
+		spi_error = true;
+	}
 	cs_high();
 }
 
-int calibrate(enum m90e26_reg calreg, enum m90e26_reg csreg, enum m90e26_reg offset,
+static int calibrate(enum m90e26_reg calreg, enum m90e26_reg csreg, enum m90e26_reg offset,
               const uint16_t *calibration_data, size_t count)
 {
 	uint16_t checksum;
@@ -151,13 +162,14 @@ int calibrate(enum m90e26_reg calreg, enum m90e26_reg csreg, enum m90e26_reg off
 	}
 	write_reg(csreg, checksum);
 	write_reg(calreg, CalAdjStart_Stop);
-	return 0;
+	return spi_error ? -1 : 0;
 }
 
 int meter_init(void)
 {
 	int ret;
 	cs_high();
+	spi_error = false;
 	write_reg(SoftReset, SoftReset_Reset);
 	HAL_Delay(10);
 	write_reg(FuncEn, 0);
@@ -178,16 +190,34 @@ int meter_init(void)
 	return 0;
 }
 
-uint16_t meter_get_urms(void) {
+uint16_t meter_get_urms(void)
+{
 	return read_reg(Urms);
 }
 
-uint16_t meter_get_irms(void) {
+uint16_t meter_get_irms(void)
+{
 	return read_reg(Irms);
 }
 
-int16_t meter_get_power(void) {
+int16_t meter_get_power(void)
+{
 	return read_reg(Pmean);
+}
+
+uint16_t meter_get_status(void)
+{
+	return read_reg(SysStatus);
+}
+
+bool meter_get_error(void)
+{
+	return spi_error;
+}
+
+void meter_clear_error(void)
+{
+	spi_error = false;
 }
 
 uint64_t meter_get_energy_consumed(void)
@@ -195,17 +225,18 @@ uint64_t meter_get_energy_consumed(void)
 	static uint64_t total_forward_energy;
 
 	/* The energy register clears on read. To guard against corrupted reads,
-	 * read the last data register until two consecutive reads are equal. */
+	 * read the last data register until two consecutive reads are equal.
+	 * Give up after a few attempts; the energy is then lost, which only
+	 * affects the statistics. */
 	uint16_t energy = read_reg(APenergy);
-	for (;;) {
+	for (int i = 0; i < 5; i++) {
 		uint16_t check_energy = read_reg(LastData);
 		if (energy == check_energy) {
+			total_forward_energy += energy;
 			break;
 		}
 		energy = check_energy;
 	}
-
-	total_forward_energy += energy;
 
 	return total_forward_energy;
 }

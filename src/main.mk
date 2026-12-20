@@ -9,6 +9,7 @@ display.c \
 j1772.c \
 main.c \
 meter.c \
+protect.c \
 ui.c \
 
 # List of libraries that should be linked with this program. The name must be

@@ -2,6 +2,7 @@
 #include "analog.h"
 #include "display.h"
 #include "meter.h"
+#include "protect.h"
 #include "gpio.h"
 #include "i2c.h"
 #include "j1772.h"
@@ -11,6 +12,7 @@
 #include "ui.h"
 #include "usart.h"
 #include "usb_otg.h"
+#include <stdbool.h>
 #include <stdint.h>
 
 void SystemClock_Config(void);
@@ -23,6 +25,8 @@ void my_hardware_init(void)
 	SystemClock_Config();
 
 	MX_GPIO_Init();
+	/* CubeMX initializes the meter chip select low; deselect it at once. */
+	HAL_GPIO_WritePin(M90E26_nCS_GPIO_Port, M90E26_nCS_Pin, GPIO_PIN_SET);
 	MX_ADC1_Init();
 	MX_ADC2_Init();
 	MX_TIM2_Init();
@@ -84,31 +88,66 @@ void set_pwm_duty_cycle(uint8_t percentage)
 	}
 }
 
+static volatile uint32_t control_ticks;
+
 /* Control tick, every 10 ms from the ADC interrupt. */
 void analog_tick(void)
 {
 	j1772_tick();
+	control_ticks++;
+}
+
+/* Independent watchdog with a timeout of about 1 s (LSI 40 kHz / 32 / 1250;
+ * the LSI frequency varies between 30 and 60 kHz). It cannot be stopped once
+ * started, except by a reset. */
+static void watchdog_start(void)
+{
+	DBGMCU->CR |= DBGMCU_CR_DBG_IWDG_STOP; /* Stop while halted in debug */
+	IWDG->KR = 0x5555; /* Unlock PR and RLR */
+	IWDG->PR = 3;      /* Divide by 32 */
+	IWDG->RLR = 1250 - 1;
+	IWDG->KR = 0xAAAA; /* Reload */
+	IWDG->KR = 0xCCCC; /* Start */
+}
+
+static void watchdog_feed(void)
+{
+	IWDG->KR = 0xAAAA;
 }
 
 int main(void)
 {
 	my_hardware_init();
 
-	meter_init();
+	protect_init(meter_init() == 0);
 	display_init();
 	ui_create();
 
-	/*Execute the LVGL-related tasks in a loop*/
-	while (1) {
-		ui_update();
-		display_handler();
-		HAL_Delay(5); /*Wait a little to let the system breathe*/
+	watchdog_start();
 
-		int16_t temp = analog_get_temp();
-		if (temp > 500) {
-			fan_on();
-		} else if (temp < 400) {
-			fan_off();
+	uint32_t last_protect = HAL_GetTick();
+	uint32_t last_control_ticks = control_ticks;
+	bool protect_ran = false;
+
+	while (1) {
+		if (HAL_GetTick() - last_protect >= PROTECT_PERIOD_MS) {
+			last_protect = HAL_GetTick();
+			protect_update();
+			ui_update();
+			protect_ran = true;
 		}
+
+		display_handler();
+
+		/* Feed the watchdog only when both the control tick (interrupt) and
+		 * the protection checks (main loop) are running. */
+		uint32_t ticks = control_ticks;
+		if (protect_ran && ticks != last_control_ticks) {
+			watchdog_feed();
+			protect_ran = false;
+			last_control_ticks = ticks;
+		}
+
+		HAL_Delay(5); /* Let the system breathe */
 	}
 }

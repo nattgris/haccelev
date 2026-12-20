@@ -1,7 +1,7 @@
 #include "ui.h"
 #include "analog.h"
 #include "j1772.h"
-#include "meter.h"
+#include "protect.h"
 #include <lvgl.h>
 
 static lv_obj_t *spinbox;
@@ -97,14 +97,15 @@ void ui_create(void)
 
 void ui_update(void)
 {
-	uint16_t urms = meter_get_urms();
+	const struct protect_measurements *m = protect_get_measurements();
+	uint16_t urms = m->urms_cv;
 	lv_label_set_text_fmt(voltage, "Voltage: %u.%02u V", urms / 100, urms % 100);
-	uint16_t temp = analog_get_temp();
+	uint16_t temp = m->temp_dc;
 	lv_label_set_text_fmt(temperature, "Temp: %u.%u °C", temp / 10, temp % 10);
-	uint16_t irms = meter_get_irms();
+	uint16_t irms = m->irms_ma;
 	lv_label_set_text_fmt(current, "Current: %u.%03u A", irms / 1000, irms % 1000);
-	int16_t pmean = meter_get_power();
+	int16_t pmean = m->power_w;
 	lv_label_set_text_fmt(power, "Power: %d W", pmean);
-	uint64_t etot = meter_get_energy_consumed(); /* 3200 pulses/kWh, 0.1 pulse resolution */
+	uint64_t etot = m->energy; /* 3200 pulses/kWh, 0.1 pulse resolution */
 	lv_label_set_text_fmt(energy, "Energy: %llu.%03u kWh", etot / 32000, (unsigned)(etot % 32000) / 32);
 }
