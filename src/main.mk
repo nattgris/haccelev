@@ -7,6 +7,10 @@ analog.c \
 data.c \
 display.c \
 j1772.c \
+link/cobs.c \
+link/crc16_modbus.c \
+link/link.c \
+link_port.c \
 main.c \
 meter.c \
 protect.c \
