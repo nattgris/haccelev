@@ -28,8 +28,8 @@ from the logic side instead of the dropper:
    about (12 − 1.2 − 0.2) V / 560 Ω ≈ 19 mA. That is well above the
    MOC3083's 5 mA trigger current and below its LED limit.
 5. **Wire the PP line** from the board connector to the free end of the 1k
-   base resistor. On the logic board, connect PP to a free MCU output, if it
-   is not connected already. From 3.3 V through 1k, the base current is about
+   base resistor. PP is unconnected on both boards, so on the logic board it
+   has to be wired to a free MCU output. From 3.3 V through 1k, the base current is about
    2.6 mA, which is plenty for 19 mA collector current.
 6. **Add a base–emitter pull-down** (for example 10k), so that the bypass
    stays open while the MCU is in reset, in the ROM bootloader, with the pin
@@ -71,8 +71,7 @@ needed.
   the bootloader, or idling with the bypass open. The dissipation is
   P = I₀² × 33 Ω, which is 3 W at 0.3 A and 8 W at 0.5 A. A 10 W resistor
   inside a warm enclosure should not run near its rating continuously.
-- **The PP line on the logic board:** whether it is already connected to an
-  MCU pin, and to which.
+- **A free MCU output on the logic board** that can be wired to PP.
 
 ## New design
 

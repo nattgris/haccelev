@@ -60,8 +60,10 @@ Both are switched by the output relays.
 - L1 is **permanently** connected to the transformer through a T2A fuse and a
   33 Ω 10 W resistor. The transformer is always energized whenever mains is
   present.
-- A contactor with two contacts in parallel bypasses the resistor. Its AC
-  coil is driven by a stand-alone delay circuit across LT–L2:
+- A **Finder 66.22.8.230.1300** power relay bypasses the resistor: two
+  normally-open contacts rated 30 A each, wired in parallel, with a 230 V AC
+  coil. Distributors list it as 2 NO (DPST-NO), 30 A, 440 V AC. The coil is
+  driven by a stand-alone delay circuit across LT–L2:
   - Capacitive dropper from LT (330 in series, a capacitor with 2×120k bleed
     resistors across it), then a bridge rectifier, a zener, and 47 µF 25 V.
   - 560 Ω feeds the LED of a MOC3083 zero-cross optotriac. A BCX56 NPN
@@ -77,8 +79,10 @@ Both are switched by the output relays.
 
 ### Output relays
 
-- Two 12 V relays, each with a flyback diode, driven together by one
-  transistor (MOSFET or BJT) from the `Relay` signal through 1k:
+- Two **Relpol R40N-3021-85-1012** relays: 1 NO, 12 V DC coil, 40 A
+  (distributor data: 40 A / 240 V AC). Each has a flyback diode, and both are
+  driven together by one transistor (MOSFET or BJT) from the `Relay` signal
+  through 1k:
   - LT → Lline (car L), via the current transformer for the meter
   - L2 → Nline (car N)
 - **There is no feedback from the relay contacts.** Lline and Nline most
@@ -89,7 +93,9 @@ Both are switched by the output relays.
 
 ### 12 V PSU
 
-An AC/DC module across LT–L2 provides `P12V`. Its 0 V output is logic ground,
+A **Mean Well IRM-15-12** (12 V, 1.25 A, 15 W, encapsulated, isolated)
+across LT–L2 provides `P12V`. Series data: no-load consumption under 0.1 W,
+leakage current under 0.75 mA. Its 0 V output is logic ground,
 and **logic ground is connected to PE**. The control pilot is referenced to
 PE as well.
 
@@ -104,10 +110,12 @@ LT, (no pin), L2, (no pin), P12V, Relay, FAN, CP, PP, and GND/PE.
 
 - The empty positions next to LT and L2 are probably there for creepage and
   clearance between the mains conductors.
-- PP is not connected on the power board. It is a free signal between the
-  boards, for example for driving the MOC3083 from the MCU (see
-  `redesign-notes.md`). On the logic board it may already go to an MCU pin
-  (*unverified*).
+- PP is not connected to any component on either board. On the power board
+  it goes to an empty hole next to the CP/FAN connector, so a 4-pin terminal
+  would fit there; that is presumably why it was marked PP. It is a free
+  signal between the boards, for example for driving the MOC3083 from the MCU
+  (see `redesign-notes.md`). On the logic board it still has to be wired to a
+  free MCU pin.
 
 ### Car cable
 
