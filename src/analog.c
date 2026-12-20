@@ -2,17 +2,25 @@
 #include <adc.h>
 #include <tim.h>
 
-static uint32_t adc_cp_in_pos;
-static uint32_t adc_cp_in_neg;
-static uint32_t adc_temp;
-static uint32_t adc_touch_x;
-static uint32_t adc_touch_y;
-static uint32_t adc_touch_d;
+/* Pilot filter time constant: 2^PILOT_FILTER_SHIFT samples at 1 kHz per
+ * half-period, i.e. 16 ms. Short enough to detect C->B well within 100 ms. */
+#define PILOT_FILTER_SHIFT 4
+
+/* The ADC injected conversion runs at 2 kHz (TIM2 update at both top and
+ * bottom of the center-aligned count). */
+#define TICK_DIVIDER 20 /* 2 kHz / 20 = 100 Hz control tick */
+
+/* Written from the ADC interrupt, read from thread context. */
+static volatile uint32_t adc_cp_in_pos;
+static volatile uint32_t adc_cp_in_neg;
+static volatile uint32_t adc_temp;
+static volatile uint32_t adc_touch_x;
+static volatile uint32_t adc_touch_y;
+static volatile uint32_t adc_touch_d;
 
 static struct analog_touch_data adc_touch;
-static struct analog_pilot_data adc_pilot;
 
-uint32_t filter(uint32_t filter_val, uint32_t new_val, unsigned filter_shift)
+static uint32_t filter(uint32_t filter_val, uint32_t new_val, unsigned filter_shift)
 {
 	return new_val - (filter_val >> filter_shift) + filter_val;
 }
@@ -23,11 +31,12 @@ void HAL_ADCEx_InjectedConvCpltCallback(ADC_HandleTypeDef *hadc)
 	static unsigned count;
 	static uint32_t x_sum;
 	static uint32_t y_sum;
+	static unsigned tick_count;
 
 	if ((TIM2->CR1 & TIM_CR1_DIR) != 0) {
-		adc_cp_in_neg = filter(adc_cp_in_neg, HAL_ADCEx_InjectedGetValue(&hadc1, ADC_INJECTED_RANK_1), 6);
+		adc_cp_in_neg = filter(adc_cp_in_neg, HAL_ADCEx_InjectedGetValue(&hadc1, ADC_INJECTED_RANK_1), PILOT_FILTER_SHIFT);
 	} else {
-		adc_cp_in_pos = filter(adc_cp_in_pos, HAL_ADCEx_InjectedGetValue(&hadc1, ADC_INJECTED_RANK_1), 6);
+		adc_cp_in_pos = filter(adc_cp_in_pos, HAL_ADCEx_InjectedGetValue(&hadc1, ADC_INJECTED_RANK_1), PILOT_FILTER_SHIFT);
 	}
 
 	if (touch_state == 0) {
@@ -71,6 +80,11 @@ void HAL_ADCEx_InjectedConvCpltCallback(ADC_HandleTypeDef *hadc)
 	}
 
 	adc_temp = filter(adc_temp, HAL_ADCEx_InjectedGetValue(&hadc1, ADC_INJECTED_RANK_2), 10);
+
+	if (++tick_count >= TICK_DIVIDER) {
+		tick_count = 0;
+		analog_tick();
+	}
 }
 
 
@@ -82,11 +96,21 @@ const struct analog_touch_data *analog_get_touch(void)
 	return &adc_touch;
 }
 
-const struct analog_pilot_data *analog_get_pilot(void)
+static int16_t pilot_to_mv(uint32_t filtered)
 {
-	adc_pilot.pos = ((int32_t)(adc_cp_in_pos >> 2) - 32768) * 411 / 1000;
-	adc_pilot.neg = ((int32_t)(adc_cp_in_neg >> 2) - 32768) * 411 / 1000;
-	return &adc_pilot;
+	/* Scale the filtered 12-bit value to 16 bits, mid-scale is 0 V. */
+	_Static_assert(PILOT_FILTER_SHIFT >= 4, "scaling assumes shift >= 4");
+	int32_t v = (int32_t)(filtered >> (12 + PILOT_FILTER_SHIFT - 16)) - 32768;
+	return v * 411 / 1000;
+}
+
+struct analog_pilot_data analog_get_pilot(void)
+{
+	struct analog_pilot_data pilot = {
+		.pos = pilot_to_mv(adc_cp_in_pos),
+		.neg = pilot_to_mv(adc_cp_in_neg),
+	};
+	return pilot;
 }
 
 int16_t analog_get_temp(void)
