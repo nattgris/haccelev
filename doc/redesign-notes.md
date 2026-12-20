@@ -85,7 +85,7 @@ needed.
 | No RCD or 6 mA DC detection | An external Type B RCD is needed |
 | No feedback from the relay contacts | A welded relay cannot be detected |
 | Both output relays driven by one transistor | A single driver fault affects both poles, so they are not independent |
-| Meter voltage measured before the relays (probably) | It cannot be used to check the relays |
+| Meter voltage measured before the relays | It cannot be used to check the relays |
 | Temperature sensor location unknown, one sensor | Transformer hot spots may go unseen |
 | PE check, RCD and WiFi only as options | Safety depends on which variant you have |
 

@@ -122,11 +122,10 @@ Consequences:
   through 1k:
   - LT → Lline (car L), via the current transformer for the meter
   - L2 → Nline (car N)
-- **There is no feedback from the relay contacts.** Lline and Nline most
-  likely run straight from the power board to the car connector, so the logic
-  board has no connection to the car side of the relays (*unverified*: check
-  whether the meter reads 230 V with the relays open). In that case welded
-  relays cannot be detected without a hardware change.
+- **There is no feedback from the relay contacts.** Lline and Nline run
+  straight from the power board to the car connector, and the logic board has
+  no connection to the car side of the relays (verified). Welded relays
+  cannot be detected without a hardware change.
 
 ### 12 V PSU
 
@@ -207,17 +206,18 @@ MCU: STM32F107VC, 25 MHz HSE, 32.768 kHz LSE, running at 72 MHz.
 ### Energy meter
 
 Atmel M90E26 on SPI3. Current is measured on Lline with a current transformer.
-Voltage is probably measured on LT–L2, before the relays (*unverified*). The
-datasheets in this directory suggest that the meter runs from a non-isolated
-LinkSwitch-TN supply, with the SPI passing through an Si86xx digital isolator
-(*unverified*). The firmware uses the calibration constants recovered from the
+Voltage is measured on the transformer side of the relays, since the logic
+board has no connection to the car side. The meter runs from a non-isolated
+LNK304DN (LinkSwitch-TN) supply. Its SPI passes through an Si8652AB digital
+isolator, which has 3 forward and 2 reverse channels: SCLK, MOSI and nCS
+going out, MISO and WarnOut coming back (verified). The firmware uses the calibration constants recovered from the
 original firmware (`src/meter.c`).
 
 ### Control pilot
 
-PWM output from TIM2_CH1, generating ±12 V on CP. The ICL7662 (negative
-supply) and DG417/DG419 (analog switch) datasheets suggest how ±12 V is
-produced (*unverified*). The sensed CP voltage is sampled in the middle of the
+PWM output from TIM2_CH1, generating ±12 V on CP. The ICL7662 (presumably
+generating the negative supply) and a DG419DY analog switch are part of the CP
+circuit (verified); the exact circuit has not been traced. The sensed CP voltage is sampled in the middle of the
 high and low halves of the PWM period.
 
 ## Original firmware
