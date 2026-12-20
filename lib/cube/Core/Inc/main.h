@@ -95,6 +95,8 @@ void Error_Handler(void);
 #define Accessed_by_code_GPIO_Port GPIOB
 #define Controlled_by_code_Pin GPIO_PIN_8
 #define Controlled_by_code_GPIO_Port GPIOD
+#define PE_FAULT_Pin GPIO_PIN_9
+#define PE_FAULT_GPIO_Port GPIOD
 #define Accessed_by_codeD13_Pin GPIO_PIN_13
 #define Accessed_by_codeD13_GPIO_Port GPIOD
 #define Controlled_by_codeD14_Pin GPIO_PIN_14
