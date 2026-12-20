@@ -143,12 +143,14 @@ MCU: STM32F107VC, 25 MHz HSE, 32.768 kHz LSE, running at 72 MHz.
 | PD0       | FAN                | Fan                                                      |
 | PE0–PE7   | DISP_DB0–7         | ILI9341, 8080 8-bit parallel                             |
 | PE8–PE12, PE15 | DISP_nRESET, BACKLIGHT, nRD, nWR, DnC, nCS |                         |
-| PA4       | DAC1               | Used by the original firmware; purpose unknown           |
-| PA2 / PA3 | USART2 TX / RX     | Unknown use                                              |
-| PB6 / PB7 | I2C1 SCL / SDA     | Unknown device (see `startup_i2c.txt`)                   |
+| PA4       | DAC1               | Fan speed in the original firmware, together with PD0    |
+| PA2 / PA3 | USART2 TX / RX     | Link to the optional ESP32 WiFi module (v2.5x and later) |
+| PB6 / PB7 | I2C1 SCL / SDA     | 24Cxx EEPROM at 0x50 (see `startup_i2c.txt`)             |
 | PA9, PA11, PA12 | USB OTG FS   |                                                          |
-| PB5, PD8, PD14 | outputs       | Driven by the original firmware; purpose unknown         |
-| PB10, PD13 | inputs            | Read by the original firmware; purpose unknown           |
+| PB5       | output             | Probably BOOT0, for entering ROM USB DFU (*unverified*)  |
+| PD8 / PD9 | output / input     | PE check on the optional protection module               |
+| PD14 / PD13 | output / input   | RCD self-test / RCD trip on the optional module          |
+| PB10      | input              | High blocks charging; physical meaning unknown           |
 
 ### Energy meter
 
@@ -165,3 +167,86 @@ PWM output from TIM2_CH1, generating ±12 V on CP. The ICL7662 (negative
 supply) and DG417/DG419 (analog switch) datasheets suggest how ±12 V is
 produced (*unverified*). The sensed CP voltage is sampled in the middle of the
 high and low halves of the PWM period.
+
+## Original firmware
+
+Findings from static disassembly of the original firmware images: v2.20,
+dumped from this board, plus v2.72 and the WiFi/WIFIBT v2.51–v2.62
+variants. The images are not in the repo. The pin assignments are the same
+in every image. The code was compiled with mikroC PRO for ARM.
+
+### Image layout and update path
+
+- There is no bootloader. The application is linked to run from
+  0x08000000, and the DFU files load there. The flash dump has no read or
+  write protection.
+- To update, the firmware opens the relay, sets PB5 high and resets the MCU
+  through AIRCR. PB5 probably drives BOOT0, so the MCU restarts into ST's
+  built-in USB DFU loader (*unverified*). The same method could be used in
+  this firmware.
+
+### EEPROM (24Cxx on I2C1, address 0x50)
+
+| Address | Contents                                         |
+|---------|--------------------------------------------------|
+| 0x00–07 | Serial number, shown as "S/N: …". The default in the firmware is `F3610001` |
+| 0x0A    | Stored max current, in units of 0.1 A            |
+| 0x13    | On/off setting of unknown meaning (see below)    |
+
+Characters in the serial number select hardware options:
+
+- **Character 1** = `A` or `B`: an RCD/PE protection module is fitted.
+  This turns on the PE check and the RCD self-test and trip handling. In
+  v2.20, `A` and `B` select two variants of the self-test sequence.
+- **Character 3**: the model code, which sets the maximum current. `0` =
+  24 A, `1` = 32 A, `2` = 16 A, `3` = 32 A, `4` = 15 A (v2.72 adds `5`).
+  It also selects which logo is shown.
+
+### Optional protection module
+
+This board does not have the module. The original firmware uses these pins:
+
+- **PE check** (error 06, "PE line fault"): when a charge starts, drive PD8
+  high, wait, then read PD9. High means a fault.
+- **RCD self-test** (error 07): pulse PD14 and expect PD13 to go high. The
+  result is ignored if PB10 is high or there is no mains voltage.
+- **RCD trip** (error 08): PD13 going high while charging.
+
+### Original protections and thresholds
+
+| Error | Condition                                                         |
+|-------|-------------------------------------------------------------------|
+| 01    | Urms > 252 V                                                      |
+| 02    | Urms < 180 V                                                      |
+| 03    | Current > limit + 1 A. The advertised current is first lowered in 1 A steps; the error trips after about 9 loops |
+| 04    | Temperature > 50 °C (70 °C for some model codes in v2.72)         |
+| 05    | Temperature < −30 °C                                              |
+| 06–08 | PE and RCD, see above                                             |
+
+Every error opens the relay. Other behaviour:
+
+- The fan turns on above about 44 °C or above 2 A of charge current, and
+  off below about 41 °C.
+- PB10 high prevents charging and is handled like "no mains".
+- There is no watchdog, no relay weld detection and no PP reading.
+
+### Original control pilot handling
+
+- The pilot is sampled by software with no synchronisation to the PWM.
+  Three matching readings are required, and samples taken during the
+  −12 V phase are discarded.
+- State A is above about 11 V and state B is 7–11 V. The relay closes
+  anywhere from 2 to 7 V, so states C and D are treated the same.
+- There is no diode check and no handling of states E or F.
+- The relay opens on the next main loop pass after a stop, without first
+  waiting for the car to reduce its current.
+- When the EEPROM setting at 0x13 is on and the current is below about
+  15 A, the relay can close without a valid pilot state (*unverified*
+  purpose).
+
+### WiFi module (v2.5x and later)
+
+An optional ESP32 module on USART2. It uses four-character ASCII commands:
+`scan`, `conn`, `disc`, `setp`, `sped`, `updt`, `rssi`, `aliv`. The module
+forwards these to the vendor's cloud server (`server.evtun.com`). v2.20 has
+no UART code.
