@@ -127,10 +127,7 @@ void Error_Handler(void);
 #define DISP_DB1_GPIO_Port GPIOE
 
 /* USER CODE BEGIN Private defines */
-/* PE_CHECK/PE_FAULT (PE line check) and RCD_TEST/RCD_TRIP (RCD self-test and
- * trip) belong to an optional protection module, found by disassembling the
- * original firmware. They are probably unused on this (older) hardware
- * revision, which has no such module. See doc/hardware.md. */
+
 /* USER CODE END Private defines */
 
 #ifdef __cplusplus
