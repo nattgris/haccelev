@@ -63,6 +63,10 @@ void j1772_set_protection_limit(uint16_t current_ma);
  * the normal way (PWM withdrawn first). No error is raised. */
 void j1772_set_inhibit(bool inhibit);
 
+/* The values last set through the two functions above. */
+uint16_t j1772_get_protection_limit(void);
+bool j1772_is_inhibited(void);
+
 /* Raise a latched error. Ignored if an error is already latched. Pilot,
  * overcurrent and relay weld errors open the relay immediately. Temperature,
  * voltage and meter errors during charging first stop the charge the normal

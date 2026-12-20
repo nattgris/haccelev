@@ -419,6 +419,16 @@ void j1772_set_inhibit(bool inhibit)
 	inhibited = inhibit;
 }
 
+uint16_t j1772_get_protection_limit(void)
+{
+	return protection_limit;
+}
+
+bool j1772_is_inhibited(void)
+{
+	return inhibited;
+}
+
 void j1772_trip(enum j1772_error e)
 {
 	trip_request = e;

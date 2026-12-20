@@ -1,111 +1,244 @@
 #include "ui.h"
-#include "analog.h"
-#include "j1772.h"
-#include "protect.h"
+#include "data.h"
 #include <lvgl.h>
 
-static lv_obj_t *spinbox;
-static lv_obj_t *voltage;
-static lv_obj_t *temperature;
-static lv_obj_t *current;
-static lv_obj_t *power;
-static lv_obj_t *energy;
+/* Functional UI bound to the data store: every widget shows a subject and
+ * writes back through data_write(), so the display stays in sync with
+ * changes made over the link. */
 
-static void lv_spinbox_increment_event_cb(lv_event_t *e)
+/* Format an entity value with its unit, e.g. "230.12 V" or "C2". */
+static void format_value(char *buf, size_t size, enum data_id id, int32_t v)
+{
+	const struct data_entity *e = data_entity(id);
+
+	switch (e->type) {
+	case DATA_TYPE_ENUM:
+		lv_snprintf(buf, size, "%s",
+		            v >= 0 && v < e->option_count ? e->options[v] : "?");
+		break;
+	case DATA_TYPE_BOOL:
+		lv_snprintf(buf, size, "%s", v ? "On" : "Off");
+		break;
+	case DATA_TYPE_INT: {
+		if (e->decimals == 0) {
+			lv_snprintf(buf, size, "%ld %s", (long)v, e->unit);
+			break;
+		}
+		int32_t scale = 1;
+		for (unsigned i = 0; i < e->decimals; i++) {
+			scale *= 10;
+		}
+		uint32_t a = v < 0 ? -(uint32_t)v : (uint32_t)v;
+		lv_snprintf(buf, size, "%s%lu.%0*lu %s", v < 0 ? "-" : "",
+		            (unsigned long)(a / scale), (int)e->decimals,
+		            (unsigned long)(a % scale), e->unit);
+		break;
+	}
+	default:
+		buf[0] = '\0';
+		break;
+	}
+}
+
+/* A label showing "<prefix><value>" for one entity. */
+struct label_binding {
+	enum data_id id;
+	const char *prefix;
+};
+
+static const struct label_binding measurement_labels[] = {
+	{ DATA_VOLTAGE, "Voltage: " },
+	{ DATA_CURRENT, "Current: " },
+	{ DATA_POWER, "Power: " },
+	{ DATA_SESSION_ENERGY, "Session: " },
+	{ DATA_ENERGY_TOTAL, "Total: " },
+	{ DATA_TEMPERATURE, "Temperature: " },
+};
+
+static void value_label_cb(lv_observer_t *observer, lv_subject_t *subject)
+{
+	const struct label_binding *b = lv_observer_get_user_data(observer);
+	char value[24];
+
+	format_value(value, sizeof(value), b->id, lv_subject_get_int(subject));
+	lv_label_set_text_fmt(lv_observer_get_target_obj(observer), "%s%s",
+	                      b->prefix, value);
+}
+
+static void add_value_label(lv_obj_t *parent, const struct label_binding *b)
+{
+	lv_obj_t *label = lv_label_create(parent);
+	/* Casting away const: LVGL's user data is a plain pointer. */
+	lv_subject_add_observer_obj(data_subject(b->id), value_label_cb, label,
+	                            (void *)b);
+}
+
+/* Shows the state and the error; tapping it clears a latched error. */
+static void status_cb(lv_observer_t *observer, lv_subject_t *subject)
+{
+	(void)subject;
+	char state[16];
+	char error[24];
+
+	format_value(state, sizeof(state), DATA_STATE, data_get(DATA_STATE));
+	format_value(error, sizeof(error), DATA_ERROR, data_get(DATA_ERROR));
+	lv_label_set_text_fmt(lv_observer_get_target_obj(observer),
+	                      "State: %s\nError: %s", state, error);
+}
+
+static void status_clicked_cb(lv_event_t *e)
+{
+	(void)e;
+	data_write(DATA_CLEAR_ERROR, 1);
+}
+
+/* Shows the offered current and why it is limited. */
+static void offered_cb(lv_observer_t *observer, lv_subject_t *subject)
+{
+	(void)subject;
+	char offered[16];
+	char reason[16];
+
+	format_value(offered, sizeof(offered), DATA_OFFERED_CURRENT,
+	             data_get(DATA_OFFERED_CURRENT));
+	format_value(reason, sizeof(reason), DATA_LIMIT_REASON,
+	             data_get(DATA_LIMIT_REASON));
+	lv_label_set_text_fmt(lv_observer_get_target_obj(observer),
+	                      "Offered: %s\nLimited by: %s", offered, reason);
+}
+
+/* A row with a caption and a spinbox with -/+ buttons for an INT entity.
+ * Each button press changes the value by 1 in the integer digit. */
+static void spinbox_changed_cb(lv_event_t *e)
+{
+	lv_obj_t *spinbox = lv_event_get_target_obj(e);
+	enum data_id id = (enum data_id)(uintptr_t)lv_event_get_user_data(e);
+
+	data_write(id, lv_spinbox_get_value(spinbox));
+}
+
+static void spinbox_step_cb(lv_event_t *e)
 {
 	lv_event_code_t code = lv_event_get_code(e);
+	lv_obj_t *spinbox = lv_event_get_user_data(e);
+	lv_obj_t *btn = lv_event_get_target_obj(e);
+
 	if (code == LV_EVENT_SHORT_CLICKED || code == LV_EVENT_LONG_PRESSED_REPEAT) {
-		lv_spinbox_increment(spinbox);
+		if (lv_obj_get_index(btn) == 0) {
+			lv_spinbox_decrement(spinbox);
+		} else {
+			lv_spinbox_increment(spinbox);
+		}
 	}
 }
 
-static void lv_spinbox_decrement_event_cb(lv_event_t *e)
+static void spinbox_observer_cb(lv_observer_t *observer, lv_subject_t *subject)
 {
-	lv_event_code_t code = lv_event_get_code(e);
-	if (code == LV_EVENT_SHORT_CLICKED || code == LV_EVENT_LONG_PRESSED_REPEAT) {
-		lv_spinbox_decrement(spinbox);
+	lv_obj_t *spinbox = lv_observer_get_target_obj(observer);
+	int32_t v = lv_subject_get_int(subject);
+
+	if (lv_spinbox_get_value(spinbox) != v) {
+		lv_spinbox_set_value(spinbox, v);
 	}
 }
 
-static void lv_spinbox_event_cb(lv_event_t *e)
+static void add_spinbox_row(lv_obj_t *parent, const char *caption, enum data_id id)
 {
-	lv_event_code_t code = lv_event_get_code(e);
-	lv_obj_t *obj = lv_event_get_target_obj(e);
-	if (code == LV_EVENT_VALUE_CHANGED) {
-		j1772_set_charge_current_limit(lv_spinbox_get_value(obj) * 1000);
-	}
-}
+	const struct data_entity *e = data_entity(id);
 
-void lv_example_spinbox_1(void)
-{
-	spinbox = lv_spinbox_create(lv_screen_active());
-	lv_spinbox_set_range(spinbox, 6, 25);
-	lv_spinbox_set_digit_count(spinbox, 2);
-	//lv_spinbox_set_dec_point_pos(spinbox, 2);
-	lv_spinbox_set_cursor_pos(spinbox, 0);
-	lv_spinbox_step_prev(spinbox);
-	lv_obj_set_width(spinbox, 100);
-	lv_obj_center(spinbox);
-	lv_obj_add_event_cb(spinbox, lv_spinbox_event_cb, LV_EVENT_ALL, NULL);
+	lv_obj_t *label = lv_label_create(parent);
+	lv_label_set_text_fmt(label, "%s (%s)", caption, e->unit);
 
+	lv_obj_t *row = lv_obj_create(parent);
+	lv_obj_remove_style_all(row);
+	lv_obj_set_size(row, LV_PCT(100), LV_SIZE_CONTENT);
+	lv_obj_set_flex_flow(row, LV_FLEX_FLOW_ROW);
+	lv_obj_set_flex_align(row, LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_CENTER,
+	                      LV_FLEX_ALIGN_CENTER);
+	lv_obj_set_style_pad_column(row, 6, 0);
+
+	lv_obj_t *minus = lv_button_create(row);
+	lv_obj_t *spinbox = lv_spinbox_create(row);
+	lv_obj_t *plus = lv_button_create(row);
+
+	/* Values like 25.0: three digits, one decimal. */
+	lv_spinbox_set_digit_count(spinbox, 3);
+	lv_spinbox_set_dec_point_pos(spinbox, 2);
+	lv_spinbox_set_range(spinbox, e->min, e->max);
+	lv_spinbox_set_step(spinbox, 10);
+	lv_obj_set_width(spinbox, 70);
+	lv_obj_add_event_cb(spinbox, spinbox_changed_cb, LV_EVENT_VALUE_CHANGED,
+	                    (void *)(uintptr_t)id);
+	lv_subject_add_observer_obj(data_subject(id), spinbox_observer_cb, spinbox, NULL);
+
+	lv_obj_update_layout(spinbox);
 	int32_t h = lv_obj_get_height(spinbox);
-
-	lv_obj_t *btn = lv_button_create(lv_screen_active());
-	lv_obj_set_size(btn, h, h);
-	lv_obj_align_to(btn, spinbox, LV_ALIGN_OUT_RIGHT_MID, 5, 0);
-	lv_obj_set_style_bg_image_src(btn, LV_SYMBOL_PLUS, 0);
-	lv_obj_add_event_cb(btn, lv_spinbox_increment_event_cb, LV_EVENT_ALL, NULL);
-
-	btn = lv_button_create(lv_screen_active());
-	lv_obj_set_size(btn, h, h);
-	lv_obj_align_to(btn, spinbox, LV_ALIGN_OUT_LEFT_MID, -5, 0);
-	lv_obj_set_style_bg_image_src(btn, LV_SYMBOL_MINUS, 0);
-	lv_obj_add_event_cb(btn, lv_spinbox_decrement_event_cb, LV_EVENT_ALL, NULL);
+	lv_obj_set_size(minus, h, h);
+	lv_obj_set_style_bg_image_src(minus, LV_SYMBOL_MINUS, 0);
+	lv_obj_add_event_cb(minus, spinbox_step_cb, LV_EVENT_ALL, spinbox);
+	lv_obj_set_size(plus, h, h);
+	lv_obj_set_style_bg_image_src(plus, LV_SYMBOL_PLUS, 0);
+	lv_obj_add_event_cb(plus, spinbox_step_cb, LV_EVENT_ALL, spinbox);
 }
 
-static void event_handler(lv_event_t *e)
+static void setup_column(lv_obj_t *obj)
 {
-	lv_event_code_t code = lv_event_get_code(e);
-	lv_obj_t *obj = lv_event_get_target_obj(e);
-	if (code == LV_EVENT_VALUE_CHANGED) {
-		j1772_set_charge_enabled(lv_obj_has_state(obj, LV_STATE_CHECKED));
+	lv_obj_set_flex_flow(obj, LV_FLEX_FLOW_COLUMN);
+	lv_obj_set_style_pad_row(obj, 4, 0);
+	lv_obj_set_style_pad_all(obj, 6, 0);
+}
+
+static void create_status_tab(lv_obj_t *tab)
+{
+	setup_column(tab);
+
+	lv_obj_t *status = lv_label_create(tab);
+	lv_obj_set_clickable(status, true);
+	lv_obj_add_event_cb(status, status_clicked_cb, LV_EVENT_CLICKED, NULL);
+	lv_subject_add_observer_obj(data_subject(DATA_STATE), status_cb, status, NULL);
+	lv_subject_add_observer_obj(data_subject(DATA_ERROR), status_cb, status, NULL);
+
+	lv_obj_t *offered = lv_label_create(tab);
+	lv_subject_add_observer_obj(data_subject(DATA_OFFERED_CURRENT), offered_cb,
+	                            offered, NULL);
+	lv_subject_add_observer_obj(data_subject(DATA_LIMIT_REASON), offered_cb,
+	                            offered, NULL);
+
+	lv_obj_t *row = lv_obj_create(tab);
+	lv_obj_remove_style_all(row);
+	lv_obj_set_size(row, LV_PCT(100), LV_SIZE_CONTENT);
+	lv_obj_set_flex_flow(row, LV_FLEX_FLOW_ROW);
+	lv_obj_set_flex_align(row, LV_FLEX_ALIGN_SPACE_BETWEEN, LV_FLEX_ALIGN_CENTER,
+	                      LV_FLEX_ALIGN_CENTER);
+	lv_label_set_text(lv_label_create(row), "Charging enabled");
+	lv_obj_t *sw = lv_switch_create(row);
+	lv_obj_bind_checked(sw, data_subject(DATA_CHARGE_ENABLE));
+
+	add_spinbox_row(tab, "Current limit", DATA_CURRENT_LIMIT);
+
+	for (unsigned i = 0; i < sizeof(measurement_labels) / sizeof(measurement_labels[0]); i++) {
+		add_value_label(tab, &measurement_labels[i]);
 	}
 }
 
-void lv_example_switch_1(void)
+static void create_settings_tab(lv_obj_t *tab)
 {
-	lv_obj_set_flex_flow(lv_screen_active(), LV_FLEX_FLOW_COLUMN);
-	lv_obj_set_flex_align(lv_screen_active(), LV_FLEX_ALIGN_CENTER,
-	                      LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_CENTER);
+	setup_column(tab);
 
-	lv_obj_t *sw;
-
-	sw = lv_switch_create(lv_screen_active());
-	lv_obj_add_event_cb(sw, event_handler, LV_EVENT_ALL, NULL);
+	add_spinbox_row(tab, "Fallback current", DATA_FALLBACK_CURRENT);
+	lv_obj_t *help = lv_label_create(tab);
+	lv_obj_set_width(help, LV_PCT(100));
+	lv_label_set_long_mode(help, LV_LABEL_LONG_MODE_WRAP);
+	lv_label_set_text(help, "Used as the current limit at startup, and as a "
+	                        "cap if the link to Home Assistant is lost.");
 }
 
 void ui_create(void)
 {
-	lv_example_switch_1();
-	lv_example_spinbox_1();
-	voltage = lv_label_create(lv_screen_active());
-	current = lv_label_create(lv_screen_active());
-	power = lv_label_create(lv_screen_active());
-	energy = lv_label_create(lv_screen_active());
-	temperature = lv_label_create(lv_screen_active());
-}
+	lv_obj_t *tabview = lv_tabview_create(lv_screen_active());
+	lv_tabview_set_tab_bar_position(tabview, LV_DIR_BOTTOM);
+	lv_tabview_set_tab_bar_size(tabview, 36);
 
-void ui_update(void)
-{
-	const struct protect_measurements *m = protect_get_measurements();
-	uint16_t urms = m->urms_cv;
-	lv_label_set_text_fmt(voltage, "Voltage: %u.%02u V", urms / 100, urms % 100);
-	uint16_t temp = m->temp_dc;
-	lv_label_set_text_fmt(temperature, "Temp: %u.%u °C", temp / 10, temp % 10);
-	uint16_t irms = m->irms_ma;
-	lv_label_set_text_fmt(current, "Current: %u.%03u A", irms / 1000, irms % 1000);
-	int16_t pmean = m->power_w;
-	lv_label_set_text_fmt(power, "Power: %d W", pmean);
-	uint64_t etot = m->energy; /* 3200 pulses/kWh, 0.1 pulse resolution */
-	lv_label_set_text_fmt(energy, "Energy: %llu.%03u kWh", etot / 32000, (unsigned)(etot % 32000) / 32);
+	create_status_tab(lv_tabview_add_tab(tabview, "Status"));
+	create_settings_tab(lv_tabview_add_tab(tabview, "Settings"));
 }
