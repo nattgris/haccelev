@@ -49,8 +49,12 @@ needed.
 ### Firmware rules
 
 - **Startup:** works as before. The transformer comes up through the resistor
-  and powers the 12 V PSU, the MCU boots and runs its checks, then closes the
-  bypass.
+  and powers the 12 V PSU, and the MCU boots.
+- **Close the bypass only while charging.** The idle current through the
+  33 Ω resistor dissipates only about 0.1 W or less (see the transformer
+  measurements in `hardware.md`), so the bypass can stay open at idle. Close
+  it just before closing the output relays, and open it after they have
+  released. This also saves the Finder coil's consumption at idle.
 - **Checks before closing the bypass:** temperature, a plausible input voltage
   (for example rejecting a 230 V three-phase IT supply), and a self-test of
   the logic.
@@ -65,13 +69,9 @@ needed.
 
 ### To measure first
 
-- **The transformer's no-load current I₀:** use a clamp meter on L1 at idle,
-  with the bypass closed. Any long period with the bypass open puts I₀
-  through the resistor continuously: a hang before the bypass closes, time in
-  the bootloader, or idling with the bypass open. The dissipation is
-  P = I₀² × 33 Ω, which is 3 W at 0.3 A and 8 W at 0.5 A. A 10 W resistor
-  inside a warm enclosure should not run near its rating continuously.
 - **A free MCU output on the logic board** that can be wired to PP.
+- **Done:** the transformer's no-load current. It is low enough that the
+  33 Ω resistor can carry it continuously (see `hardware.md`).
 
 ## New design
 
@@ -79,8 +79,8 @@ needed.
 
 | Problem | Consequence |
 |---------|-------------|
-| Autotransformer, with the car's N connected to supply phase L2 | Both car conductors are live relative to PE (L ≈ 120 V, N ≈ 230 V). This is a non-standard supply for the car, and leakage through the car's Y-capacitors is higher |
-| Transformer permanently energized | Constant no-load losses (probably tens of W), and the car side is only separated by the output relays |
+| Autotransformer, with the car's N connected to supply phase L2 | Both car conductors are live relative to PE (L ≈ 125 V, N ≈ 230 V). This is a non-standard supply for the car, and leakage through the car's Y-capacitors is higher |
+| Transformer permanently energized | Constant no-load loss of about 5–7 W (minor), and the car side is only separated by the output relays |
 | Soft-start bypass is autonomous | No MCU control or feedback, and no checks before power-up |
 | No RCD or 6 mA DC detection | An external Type B RCD is needed |
 | No feedback from the relay contacts | A welded relay cannot be detected |
@@ -98,6 +98,8 @@ needed.
 - Energize the transformer only while charging. Switch it with an **input
   contactor that breaks both L1 and L2**. Breaking L1 alone leaves the whole
   winding at L2 potential, which is 230 V to PE.
+  The main reason is safety: a second disconnect stage, and a dead car side
+  at idle. The saving in no-load loss is minor, about 5–7 W.
 - Pre-charge stage for transformer inrush: a small relay plus a resistor,
   then the main contactor, all controlled by the MCU. Avoid relying on
   zero-cross switching, which is the worst case for transformer inrush.

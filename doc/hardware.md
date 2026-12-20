@@ -11,7 +11,8 @@ and touch notes (`display-touch-notes.jpg`), the CubeMX project
 The unit charges an EV with single-phase 230 V from a two-phase 400 V supply
 (L1 + L2, no neutral), using a large autotransformer. Single-phase charging
 current can then exceed what the supply fuses allow per phase: the input
-current per phase is about 230/400 of the output current.
+current per phase is about 0.62 times the output current (the measured tap
+ratio, see below).
 
 The electronics are split into two boards:
 
@@ -46,14 +47,50 @@ in the notes):
 | Tap    | red (`rö`)     | LT, the 230 V output                          |
 | Bottom | black (`sv`)   | L2, direct                                    |
 
-LT–L2 is 230 V. The car side therefore gets:
+LT–L2 is nominally 230 V. The car side therefore gets:
 
-- **car L = LT**, at roughly 120 V to PE (assuming a 230/400 ratio:
-  L2 + 0.575·(L1 − L2) ≈ 119 V at −45°)
+- **car L = LT**, at roughly 125 V to PE: L2 + 0.622·(L1 − L2) with 232 V
+  phase voltage
 - **car N = L2**, a supply phase at 230 V to PE
 
 Neither conductor on the car side is near earth potential, so both are live.
 Both are switched by the output relays.
+
+#### Measurements (bare transformer, outside the circuit)
+
+The tap section (red–black) was fed with 244 V from a 230 V isolation
+transformer. This gives rated flux without access to 400 V.
+
+| Quantity | Value |
+|----------|-------|
+| Voltage across the full winding (orange–black) | 392 V |
+| Tap ratio | 244 / 392 ≈ **0.622** (not the nominal 230/400 = 0.575) |
+| No-load current into the tap | 22.5 mA (cheap multimeter, true RMS doubtful) |
+| No-load power | 7 W (old plug-in wattmeter, single-digit resolution) |
+
+The two readings disagree: 22.5 mA × 244 V = 5.5 VA, which is less than
+7 W. The magnetising current is very peaky, and a meter that is not truly
+true-RMS reads it low. Old plug-in wattmeters are also inaccurate at a few
+watts. Best estimate:
+
+- **No-load loss:** about 5–7 W, roughly 50–60 kWh per year with the
+  transformer permanently energized.
+- **No-load current:** probably 30–60 mA on the tap side. Referred to the
+  400 V side, multiply by 0.622: about 20–40 mA.
+
+Consequences:
+
+- **No-load output voltage:** with a supply a few volts above 400 V, the
+  no-load output is about 250–252 V. That is right at the 253 V upper limit
+  of the 230 V +10 % range, and at the original firmware's 252 V
+  overvoltage limit. Under load it drops because of winding resistance and
+  supply impedance; presumably the higher ratio was chosen to compensate.
+  Overvoltage checks must allow for this.
+- **The soft-start resistor can stay in circuit at idle.** Even a pessimistic
+  100 mA on the tap side means 62 mA on the 400 V side, so
+  0.062² × 33 Ω ≈ 0.13 W in the 33 Ω 10 W resistor.
+- At 405 V instead of 392 V the core runs about 3 % above the measured flux,
+  so I₀ is a few per cent higher. This does not change the conclusions.
 
 ### Input soft-start (inrush limiting)
 
@@ -137,7 +174,7 @@ firmware rather than read from a PP resistor.
 - **Car N at phase potential:** the car's N conductor is 230 V to PE. A car
   that checks the N–PE voltage might refuse to charge.
 - The transformer is always energized: there is no way to disconnect it from
-  software, and it draws no-load losses permanently.
+  software, and it draws its no-load loss (about 5–7 W) permanently.
 
 ## Logic board
 
