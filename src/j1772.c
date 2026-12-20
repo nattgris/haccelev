@@ -48,6 +48,8 @@ static volatile uint16_t charge_current_limit = CURRENT_MIN_MA;
 static volatile uint16_t protection_limit = CURRENT_MAX_MA;
 static volatile bool inhibited;
 static volatile enum j1772_error trip_request = J1772_ERR_NONE;
+/* An error waiting for the normal stop sequence to finish. */
+static volatile enum j1772_error pending_error = J1772_ERR_NONE;
 static volatile bool clear_error_request;
 static volatile bool relay_closed;
 static volatile uint16_t offered_current;
@@ -132,12 +134,31 @@ static void change_state(enum j1772_state new_state)
 static void set_error(enum j1772_error e)
 {
 	error = e;
+	pending_error = J1772_ERR_NONE;
 	change_state(J1772_ERROR);
+}
+
+/* Errors where the vehicle behaves correctly and nothing needs the relay
+ * open within milliseconds. While charging, these stop the normal way first
+ * (PWM withdrawn, relay opened when the vehicle goes to B or after the
+ * timeout) so that the relay does not break the load current. */
+static bool is_soft_error(enum j1772_error e)
+{
+	switch (e) {
+	case J1772_ERR_OVERTEMP:
+	case J1772_ERR_UNDERTEMP:
+	case J1772_ERR_TEMP_SENSOR:
+	case J1772_ERR_VOLTAGE:
+	case J1772_ERR_METER:
+		return true;
+	default:
+		return false;
+	}
 }
 
 static bool charge_allowed(void)
 {
-	return charge_enabled && !inhibited;
+	return charge_enabled && !inhibited && pending_error == J1772_ERR_NONE;
 }
 
 static uint16_t current_limit(void)
@@ -187,7 +208,14 @@ void j1772_tick(void)
 	enum j1772_error trip = trip_request;
 	if (trip != J1772_ERR_NONE) {
 		trip_request = J1772_ERR_NONE;
-		if (state != J1772_ERROR) {
+		if (state == J1772_ERROR) {
+			/* Already latched. */
+		} else if (is_soft_error(trip) &&
+		           (state == J1772_C2 || state == J1772_STOPPING)) {
+			if (pending_error == J1772_ERR_NONE) {
+				pending_error = trip;
+			}
+		} else {
 			set_error(trip);
 		}
 	}
@@ -312,6 +340,13 @@ void j1772_tick(void)
 	}
 	clear_error_request = false;
 
+	/* A pending error latches once the stop sequence has ended, whichever
+	 * way it ended. */
+	if (pending_error != J1772_ERR_NONE && state != J1772_C2 &&
+	    state != J1772_STOPPING) {
+		set_error(pending_error);
+	}
+
 	/* An error found above overrides whatever the state handler wanted. */
 	if (state == J1772_ERROR) {
 		want_pwm = false;
@@ -359,7 +394,8 @@ enum j1772_state j1772_get_state(void)
 
 enum j1772_error j1772_get_error(void)
 {
-	return error;
+	enum j1772_error e = error;
+	return e != J1772_ERR_NONE ? e : pending_error;
 }
 
 bool j1772_relay_closed(void)

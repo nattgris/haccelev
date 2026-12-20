@@ -46,6 +46,7 @@ void j1772_set_charge_current_limit(uint16_t current_ma);
 
 /* Status, may be called from thread context at any time. */
 enum j1772_state j1772_get_state(void);
+/* The latched error, or the error that a stop in progress will latch. */
 enum j1772_error j1772_get_error(void);
 bool j1772_relay_closed(void);
 /* The current offered on the pilot in mA, or 0 when no PWM is offered. */
@@ -61,8 +62,11 @@ void j1772_set_protection_limit(uint16_t current_ma);
  * the normal way (PWM withdrawn first). No error is raised. */
 void j1772_set_inhibit(bool inhibit);
 
-/* Raise a latched error: the relay opens immediately. Ignored if an error is
- * already latched. */
+/* Raise a latched error. Ignored if an error is already latched. Pilot,
+ * overcurrent and relay weld errors open the relay immediately. Temperature,
+ * voltage and meter errors during charging first stop the charge the normal
+ * way: PWM is withdrawn and the relay opens when the vehicle goes to B, or
+ * after the stopping timeout (5 s). */
 void j1772_trip(enum j1772_error e);
 
 /* Clear a latched error. The error latches again if the cause remains. Errors
