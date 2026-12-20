@@ -18,7 +18,6 @@ static volatile uint32_t adc_touch_x;
 static volatile uint32_t adc_touch_y;
 static volatile uint32_t adc_touch_d;
 
-static struct analog_touch_data adc_touch;
 
 static uint32_t filter(uint32_t filter_val, uint32_t new_val, unsigned filter_shift)
 {
@@ -88,12 +87,18 @@ void HAL_ADCEx_InjectedConvCpltCallback(ADC_HandleTypeDef *hadc)
 }
 
 
-const struct analog_touch_data *analog_get_touch(void)
+struct analog_touch_data analog_get_touch(void)
 {
-	adc_touch.d = adc_touch_d;
-	adc_touch.x = adc_touch_x;
-	adc_touch.y = adc_touch_y;
-	return &adc_touch;
+	/* Mask interrupts so that the three values come from the same sample. */
+	uint32_t primask = __get_PRIMASK();
+	__disable_irq();
+	struct analog_touch_data touch = {
+		.d = adc_touch_d,
+		.x = adc_touch_x,
+		.y = adc_touch_y,
+	};
+	__set_PRIMASK(primask);
+	return touch;
 }
 
 /* Pilot calibration, fitted to multimeter measurements of the steady levels

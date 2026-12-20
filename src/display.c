@@ -116,11 +116,11 @@ static int my_lcd_io_init(void)
 
 static void my_touch_read_cb(lv_indev_t *indev, lv_indev_data_t *data)
 {
-	const struct analog_touch_data *touch = analog_get_touch();
+	const struct analog_touch_data touch = analog_get_touch();
 
-	if (touch->d > 0) {
-		data->point.x = touch->x * TFT_HOR_RES / 65536;
-		data->point.y = (65535 - touch->y) * TFT_VER_RES / 65536;
+	if (touch.d > 0) {
+		data->point.x = touch.x * TFT_HOR_RES / 65536;
+		data->point.y = (65535 - touch.y) * TFT_VER_RES / 65536;
 		data->state = LV_INDEV_STATE_PRESSED;
 	} else {
 		data->state = LV_INDEV_STATE_RELEASED;
