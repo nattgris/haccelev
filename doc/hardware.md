@@ -99,8 +99,14 @@ possibly a BJT) → ground. The base or gate is driven from `FAN` through 680 Ω
 
 ### Power board ↔ logic board connector
 
-LT, (unused), L2, (unused), P12V, Relay, FAN, CP, PP (*unverified* whether
-connected), and GND/PE.
+LT, (no pin), L2, (no pin), P12V, Relay, FAN, CP, PP, and GND/PE.
+
+- The empty positions next to LT and L2 are probably there for creepage and
+  clearance between the mains conductors.
+- PP is not connected on the power board. It is a free signal between the
+  boards, for example for driving the MOC3083 from the MCU (see
+  `redesign-notes.md`). On the logic board it may already go to an MCU pin
+  (*unverified*).
 
 ### Car cable
 
