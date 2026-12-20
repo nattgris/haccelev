@@ -198,7 +198,7 @@ MCU: STM32F107VC, 25 MHz HSE, 32.768 kHz LSE, running at 72 MHz.
 | PA2 / PA3 | USART2 TX / RX     | Link to the optional ESP32 WiFi module (v2.5x and later) |
 | PB6 / PB7 | I2C1 SCL / SDA     | 24Cxx EEPROM at 0x50 (see `startup_i2c.txt`)             |
 | PA9, PA11, PA12 | USB OTG FS   |                                                          |
-| PB5       | output             | Probably BOOT0, for entering ROM USB DFU (*unverified*)  |
+| PB5       | BOOT0_CTRL         | Drives BOOT0 (pin 94) through an RC network, for ROM USB DFU |
 | PD8 / PD9 | output / input     | PE check on the optional protection module               |
 | PD14 / PD13 | output / input   | RCD self-test / RCD trip on the optional module          |
 | PB10      | input              | High blocks charging; physical meaning unknown           |
@@ -233,9 +233,17 @@ in every image. The code was compiled with mikroC PRO for ARM.
   0x08000000, and the DFU files load there. The flash dump has no read or
   write protection.
 - To update, the firmware opens the relay, sets PB5 high and resets the MCU
-  through AIRCR. PB5 probably drives BOOT0, so the MCU restarts into ST's
-  built-in USB DFU loader (*unverified*). The same method could be used in
-  this firmware.
+  through AIRCR, so the MCU restarts into ST's built-in USB DFU loader. PB5
+  (pin 91) is connected to BOOT0 (pin 94). An RC network to GND holds BOOT0
+  high while the reset makes PB5 a floating input, until the boot pins have
+  been sampled; afterwards it discharges so that the next reset boots
+  normally (verified). The same method can be used in this firmware.
+- BOOT1 (PB2, pin 37) has no visible connection. The ROM loader needs
+  BOOT1 = 0 together with BOOT0 = 1. During reset the GPIOs are floating
+  inputs with no internal pull-down, so BOOT1 is not guaranteed to read 0.
+  It evidently works in practice. With BOOT1 = 1 the MCU would instead try
+  to boot from SRAM and fail, and the update would have to be retried. A
+  pull-down on PB2 would make this reliable.
 
 ### EEPROM (24Cxx on I2C1, address 0x50)
 

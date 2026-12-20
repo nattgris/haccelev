@@ -145,8 +145,9 @@ needed.
 
 **Other**
 
-- A boot mode pin controlled by the MCU (as PB5/BOOT0 today) for USB DFU,
-  plus SWD access.
+- A boot mode pin controlled by the MCU (as PB5/BOOT0 with an RC hold
+  today) for USB DFU, plus SWD access. Pull BOOT1 (PB2) down: today it is
+  left floating.
 - An I2C EEPROM, or flash emulation, for serial number, settings and
   calibration.
 - Optional: a header for a WiFi module (UART), as in the original WiFi kit.
