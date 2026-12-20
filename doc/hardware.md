@@ -1,8 +1,8 @@
 # Accelev 2 hardware description
 
 Reverse-engineered description of the Accelev 2 EVSE hardware. Sources: the
-hand-drawn power section schematic (`IMG_20261220_010305.jpg`), the display
-and touch notes (`IMG_20261220_010451.jpg`), the CubeMX project
+hand-drawn power section schematic (`power-board-schematic.jpg`), the display
+and touch notes (`display-touch-notes.jpg`), the CubeMX project
 (`lib/cube/accelev.ioc`), and the datasheets in this directory. Items marked
 *unverified* are inferred and still need checking on the hardware.
 
