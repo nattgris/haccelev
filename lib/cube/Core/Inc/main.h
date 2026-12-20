@@ -93,14 +93,14 @@ void Error_Handler(void);
 #define DISP_nCS_GPIO_Port GPIOE
 #define Accessed_by_code_Pin GPIO_PIN_10
 #define Accessed_by_code_GPIO_Port GPIOB
-#define Controlled_by_code_Pin GPIO_PIN_8
-#define Controlled_by_code_GPIO_Port GPIOD
+#define PE_CHECK_Pin GPIO_PIN_8
+#define PE_CHECK_GPIO_Port GPIOD
 #define PE_FAULT_Pin GPIO_PIN_9
 #define PE_FAULT_GPIO_Port GPIOD
-#define Accessed_by_codeD13_Pin GPIO_PIN_13
-#define Accessed_by_codeD13_GPIO_Port GPIOD
-#define Controlled_by_codeD14_Pin GPIO_PIN_14
-#define Controlled_by_codeD14_GPIO_Port GPIOD
+#define RCD_TRIP_Pin GPIO_PIN_13
+#define RCD_TRIP_GPIO_Port GPIOD
+#define RCD_TEST_Pin GPIO_PIN_14
+#define RCD_TEST_GPIO_Port GPIOD
 #define M90E26_WarnOut_Pin GPIO_PIN_8
 #define M90E26_WarnOut_GPIO_Port GPIOC
 #define M90E26_nCS_Pin GPIO_PIN_9
@@ -115,8 +115,8 @@ void Error_Handler(void);
 #define FAN_GPIO_Port GPIOD
 #define RELAY_Pin GPIO_PIN_1
 #define RELAY_GPIO_Port GPIOD
-#define Controlled_by_codeB5_Pin GPIO_PIN_5
-#define Controlled_by_codeB5_GPIO_Port GPIOB
+#define Controlled_by_code_Pin GPIO_PIN_5
+#define Controlled_by_code_GPIO_Port GPIOB
 #define TOUCH_CTRL_X_Pin GPIO_PIN_8
 #define TOUCH_CTRL_X_GPIO_Port GPIOB
 #define TOUCH_CTRL_Y_Pin GPIO_PIN_9
@@ -127,7 +127,10 @@ void Error_Handler(void);
 #define DISP_DB1_GPIO_Port GPIOE
 
 /* USER CODE BEGIN Private defines */
-
+/* PE_CHECK/PE_FAULT (PE line check) and RCD_TEST/RCD_TRIP (RCD self-test and
+ * trip) belong to an optional protection module, found by disassembling the
+ * original firmware. They are probably unused on this (older) hardware
+ * revision, which has no such module. See doc/hardware.md. */
 /* USER CODE END Private defines */
 
 #ifdef __cplusplus

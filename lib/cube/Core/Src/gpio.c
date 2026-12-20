@@ -60,13 +60,13 @@ void MX_GPIO_Init(void)
                           |DISP_DB0_Pin|DISP_DB1_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOD, Controlled_by_code_Pin|Controlled_by_codeD14_Pin|FAN_Pin|RELAY_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOD, PE_CHECK_Pin|RCD_TEST_Pin|FAN_Pin|RELAY_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(M90E26_nCS_GPIO_Port, M90E26_nCS_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOB, Controlled_by_codeB5_Pin|TOUCH_CTRL_X_Pin|TOUCH_CTRL_Y_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOB, Controlled_by_code_Pin|TOUCH_CTRL_X_Pin|TOUCH_CTRL_Y_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pins : DISP_DB2_Pin DISP_DB3_Pin DSIP_DB4_Pin DISP_DB5_Pin
                            DISP_DB6_Pin DISP_DB7_Pin DISP_nRESET_Pin DISP_BACKLIGHT_Pin
@@ -113,15 +113,15 @@ void MX_GPIO_Init(void)
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   HAL_GPIO_Init(Accessed_by_code_GPIO_Port, &GPIO_InitStruct);
 
-  /*Configure GPIO pins : Controlled_by_code_Pin Controlled_by_codeD14_Pin FAN_Pin RELAY_Pin */
-  GPIO_InitStruct.Pin = Controlled_by_code_Pin|Controlled_by_codeD14_Pin|FAN_Pin|RELAY_Pin;
+  /*Configure GPIO pins : PE_CHECK_Pin RCD_TEST_Pin FAN_Pin RELAY_Pin */
+  GPIO_InitStruct.Pin = PE_CHECK_Pin|RCD_TEST_Pin|FAN_Pin|RELAY_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
   HAL_GPIO_Init(GPIOD, &GPIO_InitStruct);
 
-  /*Configure GPIO pins : PE_FAULT_Pin Accessed_by_codeD13_Pin */
-  GPIO_InitStruct.Pin = PE_FAULT_Pin|Accessed_by_codeD13_Pin;
+  /*Configure GPIO pins : PE_FAULT_Pin RCD_TRIP_Pin */
+  GPIO_InitStruct.Pin = PE_FAULT_Pin|RCD_TRIP_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   HAL_GPIO_Init(GPIOD, &GPIO_InitStruct);
@@ -148,8 +148,8 @@ void MX_GPIO_Init(void)
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
   HAL_GPIO_Init(M90E26_nCS_GPIO_Port, &GPIO_InitStruct);
 
-  /*Configure GPIO pins : Controlled_by_codeB5_Pin TOUCH_CTRL_X_Pin TOUCH_CTRL_Y_Pin */
-  GPIO_InitStruct.Pin = Controlled_by_codeB5_Pin|TOUCH_CTRL_X_Pin|TOUCH_CTRL_Y_Pin;
+  /*Configure GPIO pins : Controlled_by_code_Pin TOUCH_CTRL_X_Pin TOUCH_CTRL_Y_Pin */
+  GPIO_InitStruct.Pin = Controlled_by_code_Pin|TOUCH_CTRL_X_Pin|TOUCH_CTRL_Y_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
