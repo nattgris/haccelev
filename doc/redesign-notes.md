@@ -13,15 +13,38 @@ through an RC delay. The MCU neither controls nor sees it.
 
 ### Change
 
-- Disconnect the MOC3083 LED from the dropper supply. Drive it from P12V
-  through a resistor and a small transistor, switched by an MCU output. The
-  triac side, in series with the contactor coil across LT–L2, stays as it is.
-  The opto then also isolates logic from mains as intended; today its LED sits
-  on the mains-referenced dropper supply.
-- Route the signal over the unused PP line between the boards. On the logic
-  board, connect it to a free MCU pin, if it is not connected already.
-- Add a pull-down on the transistor input so that the bypass stays open while
-  the MCU is in reset, in the ROM bootloader, or not yet configured.
+Reuse the existing LED drive (560 Ω, BCX56, 1k base resistor), but power it
+from the logic side instead of the dropper:
+
+1. **Lift or remove the bridge rectifier.** This disconnects the DC network
+   from mains. The dropper capacitor and its bleed resistors can stay; they
+   then only connect to the empty bridge pads.
+2. **Remove the 47k and the electrolytic capacitor** of the RC delay.
+   Otherwise the 47k from DC+ keeps the transistor permanently on, and the
+   capacitor slows down MCU control.
+3. **Check the zener voltage.** Remove the zener if it is below about 13 V;
+   otherwise it would load P12V. The 47 µF 25 V capacitor can stay.
+4. **Connect DC+ to P12V and DC− to logic ground (PE).** LED current is then
+   about (12 − 1.2 − 0.2) V / 560 Ω ≈ 19 mA. That is well above the
+   MOC3083's 5 mA trigger current and below its LED limit.
+5. **Wire the PP line** from the board connector to the free end of the 1k
+   base resistor. On the logic board, connect PP to a free MCU output, if it
+   is not connected already. From 3.3 V through 1k, the base current is about
+   2.6 mA, which is plenty for 19 mA collector current.
+6. **Add a base–emitter pull-down** (for example 10k), so that the bypass
+   stays open while the MCU is in reset, in the ROM bootloader, with the pin
+   not yet configured, or with the cable disconnected.
+
+The triac side, in series with the contactor coil across LT–L2, stays as it
+is. The MOC3083 then isolates logic from mains as intended; today its LED
+sits on the mains-referenced dropper supply.
+
+**Check the creepage and clearance** between the reused network and the
+copper that remains at mains potential: the bridge pads, the dropper and the
+triac side of the MOC3083. That network was laid out as part of a mains
+circuit, so its spacing to other mains copper may not be enough for a
+circuit that is now connected to the logic. Cut tracks or add slots where
+needed.
 
 ### Firmware rules
 

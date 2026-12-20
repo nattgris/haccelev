@@ -64,10 +64,11 @@ Both are switched by the output relays.
   coil is driven by a stand-alone delay circuit across LT–L2:
   - Capacitive dropper from LT (330 in series, a capacitor with 2×120k bleed
     resistors across it), then a bridge rectifier, a zener, and 47 µF 25 V.
-  - 560 Ω feeds the LED of a MOC3083 zero-cross optotriac. The LED current is
-    switched by a PDTA124 digital transistor, which is turned on via 1k from
-    an RC delay (47k + electrolytic capacitor). The notes say PDTA124 (PNP),
-    but the circuit reads more naturally with an NPN PDTC124 (*unverified*).
+  - 560 Ω feeds the LED of a MOC3083 zero-cross optotriac. A BCX56 NPN
+    transistor (SOT-89, marked "BH", confirmed NPN by diode test) switches the
+    LED current on the low side. Its base is driven through 1k from an RC
+    delay: 47k from DC+ charging an electrolytic capacitor to DC−. (The
+    hand-drawn notes say PDTA124; that is wrong.)
   - The optotriac switches the contactor coil across LT–L2.
 - The bypass closes a short delay after the output voltage has come up.
   **The MCU neither controls nor monitors this contactor.** If the bypass
