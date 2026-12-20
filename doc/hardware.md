@@ -185,7 +185,7 @@ MCU: STM32F107VC, 25 MHz HSE, 32.768 kHz LSE, running at 72 MHz.
 |-----------|--------------------|----------------------------------------------------------|
 | PA0       | CP_OUT             | TIM2_CH1, 1 kHz center-aligned PWM                       |
 | PC0       | CP_IN              | ADC1 IN10 (injected, TIM2 TRGO at top and bottom)        |
-| PC2       | TEMP (DP8)         | ADC1 IN12, probably an LM60 (6.25 mV/°C + 424 mV)        |
+| PC2       | TEMP (DP8)         | ADC1 IN12, probably an LM60 (6.25 mV/°C + 424 mV), see below |
 | PB0 / PB1 | TOUCH_MEAS_X / _Y  | ADC2 IN8 / IN9                                           |
 | PB8 / PB9 | TOUCH_CTRL_X / _Y  | Touch drive                                              |
 | PC9       | M90E26_nCS         | SPI3: PC10 SCK, PC11 MISO, PC12 MOSI                     |
@@ -212,6 +212,17 @@ LNK304DN (LinkSwitch-TN) supply. Its SPI passes through an Si8652AB digital
 isolator, which has 3 forward and 2 reverse channels: SCLK, MOSI and nCS
 going out, MISO and WarnOut coming back (verified). The firmware uses the calibration constants recovered from the
 original firmware (`src/meter.c`).
+
+### Temperature sensor
+
+The sensor sits on the logic board, which is mounted a few cm in front of
+the top half of the toroidal transformer. It measures the enclosure air near
+the transformer, not any component directly:
+
+- The transformer windings run hotter than the reading, and the reading lags
+  behind them because of the thermal mass of the core.
+- The relays, terminals and cable entry are only covered indirectly, through
+  the enclosure temperature.
 
 ### Control pilot
 
