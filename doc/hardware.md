@@ -238,12 +238,9 @@ in every image. The code was compiled with mikroC PRO for ARM.
   high while the reset makes PB5 a floating input, until the boot pins have
   been sampled; afterwards it discharges so that the next reset boots
   normally (verified). The same method can be used in this firmware.
-- BOOT1 (PB2, pin 37) has no visible connection. The ROM loader needs
-  BOOT1 = 0 together with BOOT0 = 1. During reset the GPIOs are floating
-  inputs with no internal pull-down, so BOOT1 is not guaranteed to read 0.
-  It evidently works in practice. With BOOT1 = 1 the MCU would instead try
-  to boot from SRAM and fail, and the update would have to be retried. A
-  pull-down on PB2 would make this reliable.
+- BOOT1 (PB2, pin 37) is pulled to GND by a 100k resistor, through a via
+  under the MCU package (verified). The ROM loader needs BOOT1 = 0 together
+  with BOOT0 = 1, so entry into the ROM loader is reliable.
 
 ### EEPROM (24Cxx on I2C1, address 0x50)
 
