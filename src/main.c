@@ -75,7 +75,19 @@ void fan_off(void)
 
 void set_pwm_duty_cycle(uint8_t percentage)
 {
-	htim2.Instance->CCR1 = 36000 * percentage / 100;
+	if (percentage >= 100) {
+		/* A compare value above the auto-reload value holds the output high
+		 * for the whole period, without a glitch at the top. */
+		htim2.Instance->CCR1 = htim2.Instance->ARR + 1;
+	} else {
+		htim2.Instance->CCR1 = htim2.Instance->ARR * percentage / 100;
+	}
+}
+
+/* Control tick, every 10 ms from the ADC interrupt. */
+void analog_tick(void)
+{
+	j1772_tick();
 }
 
 int main(void)
@@ -88,7 +100,6 @@ int main(void)
 
 	/*Execute the LVGL-related tasks in a loop*/
 	while (1) {
-		j1772_state_update();
 		ui_update();
 		display_handler();
 		HAL_Delay(5); /*Wait a little to let the system breathe*/
