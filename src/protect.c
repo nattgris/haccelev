@@ -15,10 +15,10 @@
 #define TEMP_CLEAR_LOW (-250)
 #define TEMP_PLAUSIBLE_MIN (-500) /* Outside this, the sensor has failed */
 #define TEMP_PLAUSIBLE_MAX 1250
+/* The fan is loud, so it only runs on temperature. The sensor measures the
+ * air near the transformer, which is the main heat source. */
 #define FAN_ON_TEMP 450
 #define FAN_OFF_TEMP 400
-#define FAN_ON_CURRENT 2000       /* mA */
-#define FAN_OFF_CURRENT 1000
 
 /* Voltage limits in V/100. The no-load output is about 250 V because of the
  * transformer ratio (0.622), and drops under load. */
@@ -233,9 +233,9 @@ static void control_fan(void)
 {
 	static bool on;
 
-	if (meas.temp_dc > FAN_ON_TEMP || meas.irms_ma > FAN_ON_CURRENT) {
+	if (meas.temp_dc > FAN_ON_TEMP) {
 		on = true;
-	} else if (meas.temp_dc < FAN_OFF_TEMP && meas.irms_ma < FAN_OFF_CURRENT) {
+	} else if (meas.temp_dc < FAN_OFF_TEMP) {
 		on = false;
 	}
 
