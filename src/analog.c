@@ -96,12 +96,20 @@ const struct analog_touch_data *analog_get_touch(void)
 	return &adc_touch;
 }
 
+/* Pilot calibration, fitted to multimeter measurements of the steady levels
+ * on one board (A, B1, C1 and CP shorted, within 5 mV; the -12 V low half
+ * agrees with the scope within 0.05 V). The nominal scale was 0.411 mV per
+ * count with 0 V at mid-scale; the measured gain is about 4 % lower and 0 V
+ * is about 0.46 V below mid-scale, probably resistor and Vref tolerances. */
+#define PILOT_SCALE_NUM 3953  /* mV per 16-bit count, times 10000 */
+#define PILOT_OFFSET_MV 460
+
 static int16_t pilot_to_mv(uint32_t filtered)
 {
-	/* Scale the filtered 12-bit value to 16 bits, mid-scale is 0 V. */
+	/* Scale the filtered 12-bit value to 16 bits, centred on mid-scale. */
 	_Static_assert(PILOT_FILTER_SHIFT >= 4, "scaling assumes shift >= 4");
 	int32_t v = (int32_t)(filtered >> (12 + PILOT_FILTER_SHIFT - 16)) - 32768;
-	return v * 411 / 1000;
+	return v * PILOT_SCALE_NUM / 10000 + PILOT_OFFSET_MV;
 }
 
 struct analog_pilot_data analog_get_pilot(void)
