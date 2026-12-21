@@ -2,9 +2,16 @@
 # Assistant: an ESP32 on the charger's WiFi module port (USART2), running the
 # entity_link component from this repository.
 #
-# Wiring (3.3 V logic): ESP32 TX -> PA3 (USART2 RX), ESP32 RX <- PA2
-# (USART2 TX), GND -> GND. The keys below are the entity ids in src/data.c;
-# `tools/link.py PORT list` shows them.
+# Wiring to the charger's WiFi module connector (4-pin Molex Mini-SPOX,
+# 2.50 mm pitch: housing 50-37-5043, terminals 08-70-1039), 3.3 V logic:
+#
+#   1  3.3 V                 -> ESP32 3V3 (check that it can supply the ESP32)
+#   2  USART2_TX (PA2)       -> ESP32 RX (rx_pin below)
+#   3  USART2_RX (PA3)       <- ESP32 TX (tx_pin below)
+#   4  GND                   -> ESP32 GND
+#
+# The keys below are the entity ids in src/data.c; `tools/link.py PORT list`
+# shows them.
 
 substitutions:
   name: accelev
