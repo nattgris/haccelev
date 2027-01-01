@@ -248,7 +248,13 @@ in every image. The code was compiled with mikroC PRO for ARM.
   (pin 91) is connected to BOOT0 (pin 94). An RC network to GND holds BOOT0
   high while the reset makes PB5 a floating input, until the boot pins have
   been sampled; afterwards it discharges so that the next reset boots
-  normally (verified). The same method can be used in this firmware.
+  normally (verified). This firmware does the same for the `usb_update`
+  action ("Enter USB update mode" in Home Assistant), after stopping any
+  charge the normal way.
+- The ROM bootloader of the F105/F107 listens on USART1 (PA9/PA10), USART2
+  on its remapped pins only (PD5/PD6), CAN2 (remapped) and USB DFU (ST
+  AN2606/AN2662). It does not use PA2/PA3, so it cannot be reached through
+  the WiFi module connector.
 - BOOT1 (PB2, pin 37) is pulled to GND by a 100k resistor, through a via
   under the MCU package (verified). The ROM loader needs BOOT1 = 0 together
   with BOOT0 = 1, so entry into the ROM loader is reliable.

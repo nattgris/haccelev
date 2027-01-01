@@ -14,6 +14,7 @@ link_port.c \
 main.c \
 meter.c \
 protect.c \
+reboot.c \
 settings.c \
 ui.c \
 
