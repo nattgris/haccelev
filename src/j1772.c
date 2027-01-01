@@ -70,11 +70,12 @@ static uint16_t clamp_current(uint16_t current)
 	return current;
 }
 
-static uint8_t current_to_duty_cycle(uint16_t current)
+static uint16_t current_to_duty_cycle(uint16_t current)
 {
-	/* IEC 61851-1: duty cycle [%] = current [A] / 0.6 for 6..51 A. Rounding
-	 * down offers slightly less than requested, never more. */
-	return clamp_current(current) / 600;
+	/* IEC 61851-1: duty cycle [%] = current [A] / 0.6 for 6..51 A, here in
+	 * 0.1 % units. Rounding down offers slightly less than requested, never
+	 * more. */
+	return clamp_current(current) / 60;
 }
 
 /* Classify a reading, using the previous band to resolve readings in the gap
@@ -371,7 +372,7 @@ void j1772_tick(void)
 			pwm_ticks++;
 		}
 	} else {
-		set_pwm_duty_cycle(100);
+		set_pwm_duty_cycle(1000);
 		offered_current = 0;
 		pwm_ticks = 0;
 	}
@@ -416,6 +417,16 @@ void j1772_set_protection_limit(uint16_t current_ma)
 void j1772_set_inhibit(bool inhibit)
 {
 	inhibited = inhibit;
+}
+
+uint16_t j1772_get_protection_limit(void)
+{
+	return protection_limit;
+}
+
+bool j1772_is_inhibited(void)
+{
+	return inhibited;
 }
 
 void j1772_trip(enum j1772_error e)

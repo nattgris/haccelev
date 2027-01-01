@@ -16,7 +16,7 @@ struct analog_pilot_data {
 	int16_t neg;
 };
 
-const struct analog_touch_data *analog_get_touch(void);
+struct analog_touch_data analog_get_touch(void);
 struct analog_pilot_data analog_get_pilot(void);
 
 /* Temperature in units of 0.1 degC. */

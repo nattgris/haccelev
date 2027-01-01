@@ -1,5 +1,6 @@
 #include "adc.h"
 #include "analog.h"
+#include "data.h"
 #include "display.h"
 #include "meter.h"
 #include "protect.h"
@@ -7,6 +8,7 @@
 #include "i2c.h"
 #include "j1772.h"
 #include "rtc.h"
+#include "settings.h"
 #include "spi.h"
 #include "tim.h"
 #include "ui.h"
@@ -77,14 +79,14 @@ void fan_off(void)
 	HAL_GPIO_WritePin(FAN_GPIO_Port, FAN_Pin, GPIO_PIN_RESET);
 }
 
-void set_pwm_duty_cycle(uint8_t percentage)
+void set_pwm_duty_cycle(uint16_t permille)
 {
-	if (percentage >= 100) {
+	if (permille >= 1000) {
 		/* A compare value above the auto-reload value holds the output high
 		 * for the whole period, without a glitch at the top. */
 		htim2.Instance->CCR1 = htim2.Instance->ARR + 1;
 	} else {
-		htim2.Instance->CCR1 = htim2.Instance->ARR * percentage / 100;
+		htim2.Instance->CCR1 = htim2.Instance->ARR * permille / 1000;
 	}
 }
 
@@ -121,6 +123,7 @@ int main(void)
 
 	protect_init(meter_init() == 0);
 	display_init();
+	data_init();
 	ui_create();
 
 	watchdog_start();
@@ -133,9 +136,11 @@ int main(void)
 		if (HAL_GetTick() - last_protect >= PROTECT_PERIOD_MS) {
 			last_protect = HAL_GetTick();
 			protect_update();
-			ui_update();
+			data_update();
 			protect_ran = true;
 		}
+
+		settings_poll();
 
 		display_handler();
 

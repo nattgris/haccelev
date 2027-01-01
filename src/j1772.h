@@ -7,7 +7,8 @@
 /* Hardware hooks, implemented in main.c. */
 void relay_on(void);
 void relay_off(void);
-void set_pwm_duty_cycle(uint8_t percentage);
+/* Pilot PWM duty cycle in 0.1 %; 1000 holds the pilot high (no PWM). */
+void set_pwm_duty_cycle(uint16_t permille);
 
 enum j1772_state {
 	J1772_STARTUP,  /* Waiting for the pilot measurement to settle */
@@ -61,6 +62,10 @@ void j1772_set_protection_limit(uint16_t current_ma);
 /* While inhibited, charging is not started and an ongoing charge is stopped
  * the normal way (PWM withdrawn first). No error is raised. */
 void j1772_set_inhibit(bool inhibit);
+
+/* The values last set through the two functions above. */
+uint16_t j1772_get_protection_limit(void);
+bool j1772_is_inhibited(void);
 
 /* Raise a latched error. Ignored if an error is already latched. Pilot,
  * overcurrent and relay weld errors open the relay immediately. Temperature,
