@@ -137,7 +137,13 @@ int main(void)
 
 	while (1) {
 		if (HAL_GetTick() - last_protect >= PROTECT_PERIOD_MS) {
-			last_protect = HAL_GetTick();
+			/* Keep a steady period rather than adding the time of
+			 * a loop pass to each one; after a long stall, start
+			 * over instead of catching up. */
+			last_protect += PROTECT_PERIOD_MS;
+			if (HAL_GetTick() - last_protect >= PROTECT_PERIOD_MS) {
+				last_protect = HAL_GetTick();
+			}
 			protect_update();
 			data_update();
 			protect_ran = true;
