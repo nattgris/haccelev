@@ -221,6 +221,41 @@ static void create_status_tab(lv_obj_t *tab)
 	}
 }
 
+static void usb_update_confirm_cb(lv_event_t *e)
+{
+	lv_obj_t *msgbox = lv_event_get_user_data(e);
+
+	/* The display keeps running while a charge is stopped, which can take
+	 * a few seconds, so say what is going on. */
+	lv_obj_clean(lv_msgbox_get_content(msgbox));
+	/* Hidden rather than deleted: the pressed button is in it. */
+	lv_obj_set_hidden(lv_msgbox_get_footer(msgbox), true);
+	lv_msgbox_add_text(msgbox, "Stopping any charge and restarting into "
+	                           "USB update mode...");
+	data_write(DATA_USB_UPDATE, 1);
+}
+
+static void usb_update_cancel_cb(lv_event_t *e)
+{
+	lv_msgbox_close(lv_event_get_user_data(e));
+}
+
+static void usb_update_clicked_cb(lv_event_t *e)
+{
+	(void)e;
+	lv_obj_t *msgbox = lv_msgbox_create(NULL);
+	lv_obj_set_width(msgbox, LV_PCT(90));
+	lv_msgbox_add_title(msgbox, "USB firmware update");
+	lv_msgbox_add_text(msgbox, "Stops any charge and restarts into ST's "
+	                           "USB bootloader. Flash with dfu-util through "
+	                           "the external USB port. The display does "
+	                           "not update until the charger restarts.");
+	lv_obj_t *cancel = lv_msgbox_add_footer_button(msgbox, "Cancel");
+	lv_obj_add_event_cb(cancel, usb_update_cancel_cb, LV_EVENT_CLICKED, msgbox);
+	lv_obj_t *restart = lv_msgbox_add_footer_button(msgbox, "Restart");
+	lv_obj_add_event_cb(restart, usb_update_confirm_cb, LV_EVENT_CLICKED, msgbox);
+}
+
 static void create_settings_tab(lv_obj_t *tab)
 {
 	setup_column(tab);
@@ -231,6 +266,11 @@ static void create_settings_tab(lv_obj_t *tab)
 	lv_label_set_long_mode(help, LV_LABEL_LONG_MODE_WRAP);
 	lv_label_set_text(help, "Used as the current limit at startup, and as a "
 	                        "cap if the link to Home Assistant is lost.");
+
+	lv_obj_t *usb = lv_button_create(tab);
+	lv_obj_set_style_margin_top(usb, 12, 0);
+	lv_label_set_text(lv_label_create(usb), "USB firmware update");
+	lv_obj_add_event_cb(usb, usb_update_clicked_cb, LV_EVENT_CLICKED, NULL);
 }
 
 void ui_create(void)
