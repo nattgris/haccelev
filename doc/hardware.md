@@ -195,7 +195,7 @@ MCU: STM32F107VC, 25 MHz HSE, 32.768 kHz LSE, running at 72 MHz.
 | PE0–PE7   | DISP_DB0–7         | ILI9341, 8080 8-bit parallel                             |
 | PE8–PE12, PE15 | DISP_nRESET, BACKLIGHT, nRD, nWR, DnC, nCS |                         |
 | PA4       | DAC1               | Fan speed in the original firmware, together with PD0    |
-| PA2 / PA3 | USART2 TX / RX     | Link to the optional ESP32 WiFi module (v2.5x and later) |
+| PA2 / PA3 | USART2 TX / RX     | WiFi module connector pins 2 / 3, see below              |
 | PB6 / PB7 | I2C1 SCL / SDA     | 24Cxx EEPROM at 0x50 (see `startup_i2c.txt`)             |
 | PA9, PA11, PA12 | USB OTG FS   |                                                          |
 | PB5       | BOOT0_CTRL         | Drives BOOT0 (pin 94) through an RC network, for ROM USB DFU |
@@ -318,3 +318,22 @@ An optional ESP32 module on USART2. It uses four-character ASCII commands:
 `scan`, `conn`, `disc`, `setp`, `sped`, `updt`, `rssi`, `aliv`. The module
 forwards these to the vendor's cloud server (`server.evtun.com`). v2.20 has
 no UART code.
+
+The connector on the logic board is a 4-pin Molex Mini-SPOX header (2.50 mm
+pitch, 5267 series). The mating crimp housing is 5264-04 (50-37-5043) with
+5263 terminals (08-70-1039 or 08-70-1040); the USB extension uses the 5-pin
+version of the same connector. Pinout (verified by toggling the pins):
+
+| Pin | Signal                         |
+|-----|--------------------------------|
+| 1   | 3.3 V                          |
+| 2   | USART2_TX (PA2), MCU output    |
+| 3   | USART2_RX (PA3), MCU input     |
+| 4   | GND                            |
+
+The stock module is powered from pin 1. The capacity of the logic board's
+3.3 V regulator for an ESP32 (300-400 mA peaks while transmitting) has not
+been checked.
+
+This firmware uses the port for the entity link to Home Assistant (see
+`link-protocol.md`), at 115200 baud 8N1.

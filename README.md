@@ -15,6 +15,10 @@ The project dir consists of the following subdirectories:
 - `tools` - Tools and scripts that are used during the build but are not a
           part of the final application image.
 
+- `esphome` - The ESPHome component and configuration for the gateway
+          that connects the charger to Home Assistant, see
+          `esphome/README.md`.
+
 - `doc` - Project specific documentation. It could be design
           specifications, source code for manuals and other related
           documents. Documentation shall be in a format that works well

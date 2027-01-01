@@ -20,6 +20,7 @@
 #include <unistd.h>
 
 static const char *const state_options[] = { "A", "B", "C" };
+static const char *const mode_options[] = { "Off", "Normal", "Boost" };
 
 static const struct link_entity entities[] = {
 	{ .id = "temperature", .unit = "°C", .type = LINK_TYPE_INT, .decimals = 1,
@@ -34,10 +35,13 @@ static const struct link_entity entities[] = {
 	  .step = 1 },
 	{ .id = "clear_error", .unit = "", .type = LINK_TYPE_ACTION,
 	  .flags = LINK_FLAG_WRITABLE },
+	{ .id = "mode", .unit = "", .type = LINK_TYPE_ENUM,
+	  .flags = LINK_FLAG_WRITABLE, .min = 0, .max = 2, .step = 1,
+	  .options = mode_options, .option_count = 3 },
 };
 #define COUNT (sizeof(entities) / sizeof(entities[0]))
 
-static int32_t values[COUNT] = { 215, 0, 0, 60, 0 };
+static int32_t values[COUNT] = { 215, 0, 0, 60, 0, 1 };
 static int fd;
 static unsigned drop_every;
 static unsigned replies;
