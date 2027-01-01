@@ -1,5 +1,6 @@
 #include "settings.h"
 #include "i2c.h"
+#include "link/crc16_modbus.h"
 
 /* The record lives in the 24Cxx EEPROM (I2C address 0x50, 8-bit memory
  * addresses) at 0x40, clear of the serial number and settings of the
@@ -29,18 +30,6 @@ static bool stored_valid;
 static struct settings pending;
 static bool save_pending;
 static uint32_t save_time;
-
-static uint16_t crc16_modbus(const uint8_t *buf, unsigned len)
-{
-	uint16_t crc = 0xffff;
-	while (len--) {
-		crc ^= *buf++;
-		for (int i = 0; i < 8; i++) {
-			crc = crc & 1 ? (crc >> 1) ^ 0xa001 : crc >> 1;
-		}
-	}
-	return crc;
-}
 
 static void encode(uint8_t *rec, const struct settings *s)
 {

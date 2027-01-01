@@ -7,6 +7,7 @@
 #include "gpio.h"
 #include "i2c.h"
 #include "j1772.h"
+#include "link_port.h"
 #include "rtc.h"
 #include "settings.h"
 #include "spi.h"
@@ -125,6 +126,7 @@ int main(void)
 	display_init();
 	data_init();
 	ui_create();
+	link_port_init();
 
 	watchdog_start();
 
@@ -141,6 +143,7 @@ int main(void)
 		}
 
 		settings_poll();
+		link_port_poll();
 
 		display_handler();
 
