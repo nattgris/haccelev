@@ -23,6 +23,7 @@ include ../project.mk
 release: $(ELF)
 
 %.bin: %.elf
+%.bin: %
 	$(OBJCOPY) -Obinary $< $@
 
 .PHONY: release
