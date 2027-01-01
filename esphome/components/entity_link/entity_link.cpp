@@ -263,6 +263,7 @@ void EntityLink::set_connected_(bool connected) {
   if (!connected) {
     for (auto *e : this->entities_)
       e->set_unknown();
+    this->forget_values_();
   }
 }
 
@@ -376,8 +377,10 @@ void EntityLink::handle_reply_(uint8_t cmd, const uint8_t *data, size_t len) {
       return;
 
     case CMD_SET:
+      // Always published: if the device clamped the value back to the one
+      // it had, Home Assistant must still drop the value it sent.
       if (len >= 5)
-        this->apply_value_(data[0], get_i32(data + 1));
+        this->apply_value_(data[0], get_i32(data + 1), true);
       return;
   }
 }
@@ -414,6 +417,7 @@ bool EntityLink::parse_descriptor_(const uint8_t *data, size_t len, Descriptor *
 
 void EntityLink::bind_entities_() {
   this->bindings_.assign(this->entity_count_, {});
+  this->forget_values_();
   for (auto *e : this->entities_) {
     e->unbind();
     bool found = false;
@@ -435,9 +439,14 @@ void EntityLink::bind_entities_() {
   }
 }
 
-void EntityLink::apply_value_(int index, int32_t raw) {
+void EntityLink::forget_values_() { this->values_.assign(this->bindings_.size(), VALUE_UNKNOWN); }
+
+void EntityLink::apply_value_(int index, int32_t raw, bool force) {
   if (index < 0 || (size_t) index >= this->bindings_.size())
     return;
+  if (!force && this->values_[index] == raw)
+    return;
+  this->values_[index] = raw;
   for (auto *e : this->bindings_[index])
     e->apply(raw);
 }

@@ -8,6 +8,7 @@
 #include "esphome/components/uart/uart.h"
 #include "esphome/components/binary_sensor/binary_sensor.h"
 
+#include <cstdint>
 #include <string>
 #include <vector>
 
@@ -108,7 +109,11 @@ class EntityLink : public Component, public uart::UARTDevice {
   void handle_timeout_();
   void set_connected_(bool connected);
   void bind_entities_();
-  void apply_value_(int index, int32_t raw);
+  // Publish a value to the entities bound to it. Unless forced, a value
+  // equal to the last one published is skipped, so the periodic full read
+  // does not republish every entity.
+  void apply_value_(int index, int32_t raw, bool force = false);
+  void forget_values_();
   bool parse_descriptor_(const uint8_t *data, size_t len, Descriptor *desc);
 
   uint32_t poll_interval_{50};
@@ -124,6 +129,9 @@ class EntityLink : public Component, public uart::UARTDevice {
   std::vector<Descriptor> descriptors_;
   // Entity index to LinkedEntity, built after DESCRIBE.
   std::vector<std::vector<LinkedEntity *>> bindings_;
+  // The last value published per device entity, or VALUE_UNKNOWN.
+  static constexpr int64_t VALUE_UNKNOWN = INT64_MIN;
+  std::vector<int64_t> values_;
   uint8_t next_index_{0};
 
   // The request in flight, kept for resends.
