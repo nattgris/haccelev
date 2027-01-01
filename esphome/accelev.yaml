@@ -163,3 +163,10 @@ button:
   - platform: entity_link
     key: clear_error
     name: Clear error
+  # Stops any charge and restarts the charger's MCU into ST's ROM bootloader,
+  # for a firmware update over the external USB port (dfu-util). Leaving it
+  # takes a power cycle or a DFU reset.
+  - platform: entity_link
+    key: usb_update
+    name: Enter USB update mode
+    entity_category: config

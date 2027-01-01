@@ -8,6 +8,7 @@
 #include "i2c.h"
 #include "j1772.h"
 #include "link_port.h"
+#include "reboot.h"
 #include "rtc.h"
 #include "settings.h"
 #include "spi.h"
@@ -144,6 +145,7 @@ int main(void)
 
 		settings_poll();
 		link_port_poll();
+		reboot_poll();
 
 		display_handler();
 

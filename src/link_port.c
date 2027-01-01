@@ -1,16 +1,13 @@
 #include "link_port.h"
 #include "data.h"
-#include "j1772.h"
 #include "link/link.h"
+#include "reboot.h"
 #include "usart.h"
 #include <stdbool.h>
 
 /* The link counts as lost after this long without a valid request, once it
  * has been up since boot. */
 #define LINK_TIMEOUT_MS 10000
-
-/* Longest wait for a charge to stop before a requested reset. */
-#define RESET_STOP_TIMEOUT_MS 6000
 
 #define RX_BUF_SIZE 256 /* Power of two */
 
@@ -26,10 +23,6 @@ static volatile uint16_t tx_len;
 static volatile uint16_t tx_pos;
 
 static struct link link;
-
-static bool reset_pending;
-static bool reset_to_bootloader;
-static uint32_t reset_time;
 
 void USART2_IRQHandler(void)
 {
@@ -54,11 +47,6 @@ void USART2_IRQHandler(void)
 			u->CR1 &= ~USART_CR1_TXEIE;
 		}
 	}
-}
-
-static bool tx_busy(void)
-{
-	return (USART2->CR1 & USART_CR1_TXEIE) || !(USART2->SR & USART_SR_TC);
 }
 
 static void send(const uint8_t *frame, unsigned len)
@@ -112,13 +100,10 @@ static int32_t set(unsigned index, int32_t value)
 
 static void reset(bool bootloader)
 {
-	/* Stop a charge the normal way before resetting, so that the relay
-	 * does not break the load current. The charge enable setting itself
-	 * is unchanged, and applies again after the reset. */
-	j1772_set_charge_enabled(false);
-	reset_pending = true;
-	reset_to_bootloader = bootloader;
-	reset_time = HAL_GetTick();
+	/* There is no serial bootloader yet (the ROM bootloader does not use
+	 * these pins): a bootloader request is a plain reset until there is. */
+	(void)bootloader;
+	reboot_request(REBOOT_NORMAL);
 }
 
 static const struct link_ops ops = {
@@ -169,23 +154,6 @@ static void update_link_state(void)
 	data_set_link_lost(was_up && now - last_request_time > LINK_TIMEOUT_MS);
 }
 
-static void handle_reset(void)
-{
-	if (!reset_pending) {
-		return;
-	}
-	bool stopped = !j1772_relay_closed() ||
-	               HAL_GetTick() - reset_time > RESET_STOP_TIMEOUT_MS;
-	if (!stopped || tx_busy()) {
-		return;
-	}
-	/* There is no bootloader yet: a bootloader request is a plain reset
-	 * until there is. reset_to_bootloader is where its entry flag would be
-	 * set. */
-	(void)reset_to_bootloader;
-	NVIC_SystemReset();
-}
-
 void link_port_poll(void)
 {
 	uint8_t buf[32];
@@ -203,5 +171,4 @@ void link_port_poll(void)
 	} while (n == sizeof(buf));
 
 	update_link_state();
-	handle_reset();
 }

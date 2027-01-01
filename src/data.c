@@ -2,6 +2,7 @@
 #include "common.h"
 #include "j1772.h"
 #include "protect.h"
+#include "reboot.h"
 #include "settings.h"
 
 /* Measurements change on every reading; update them at this period only, so
@@ -83,6 +84,11 @@ static const struct data_entity entities[DATA_COUNT] = {
 	                                     1, "A", CURRENT_MIN, CURRENT_MAX, 1),
 	[DATA_CLEAR_ERROR] = { .id = "clear_error", .type = DATA_TYPE_ACTION,
 	                       .flags = DATA_FLAG_WRITABLE },
+	/* Stops any charge and restarts into ST's ROM bootloader, for a
+	 * firmware update over the external USB port (DFU). Power cycle, or
+	 * let the DFU tool reset, to leave it. */
+	[DATA_USB_UPDATE] = { .id = "usb_update", .type = DATA_TYPE_ACTION,
+	                      .flags = DATA_FLAG_WRITABLE },
 };
 
 static lv_subject_t *subjects[DATA_COUNT];
@@ -120,6 +126,9 @@ bool data_write(enum data_id id, int32_t value)
 	switch (id) {
 	case DATA_CLEAR_ERROR:
 		j1772_clear_error();
+		break;
+	case DATA_USB_UPDATE:
+		reboot_request(REBOOT_ROM_DFU);
 		break;
 	default:
 		set(id, value);
